@@ -24,6 +24,7 @@ export const features = [
       { name: "/weekly", text: "A bigger reward once a week." },
       { name: "/work", text: "Steady beans on a 30-minute cooldown." },
       { name: "/beg", text: "Small reward, but sometimes nobody gives you anything." },
+      { name: "Bean Drops", text: "A random amount of beans dropped in the set channel." },
     ],
   },
   {
@@ -66,6 +67,7 @@ export const features = [
       { name: "/rank", text: "See your level and XP." },
       { name: "/leaderboard", text: "The XP leaderboard." },
       { name: "/setbackground", text: "Set a custom rank card background from a link to an image or GIF. GIFs make an animated card." },
+      { name: "/nameplates", text: "Set a custom rank card background from a set of Among Us nameplates." },
       { name: "/resetbackground", text: "Remove your custom rank card background. Admins can also reset another member's." },
       { name: "/setxp", text: "Set a member's XP.", admin: true },
       { name: "/givexp", text: "Give XP to a member.", admin: true },
@@ -113,6 +115,17 @@ export const features = [
   {
     title: "<:hehe_sip:1429054759335235605> Fun",
     blurb: "Commands just for fun. Please don't abuse them.",
-    items: [{ name: "/admire", text: "Admire a member." }],
+    items: [
+      { name: "/admire", text: "Admire a member." },
+      { name: "/anagrams-start", text: "Start the anagrams minigame." },
+      { name: "/anagrams-end", text: "End the anagrams minigame" },
+      { name: "/anagrams-leaderboard", text: "Look at the leaderboard to see the top players for anagrams." },
+      { name: "/anagrams-stats", text: "Check member stats for anagrams." },
+      { name: "/choose", text: "Give the bot options to choose from, for you, if you want to." },
+      { name: "/coinflip", text: "Head or Tails?" },
+      { name: "/exit", text: "Announce you're exiting chat." },
+      { name: "/enter", text: "Announce you're entering chat." },
+      { name: "/rate", text: "Let the bot rate something for you (completely random ratings)." },
+    ],
   },
 ];
