@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "More New Features",
+    "changes": [
+      { "tag": "Added", "text": "Users can set their own rank card bg via the /nameplates command, which gives Among Us nameplates for fun." },
+      { "tag": "Added", "text": "Added a new /trivia command which only the server host can run for fun trivia questions." },
+      { "tag": "Added", "text": "Added NEW! tags for new commands/features added to the Features page." },
+      { "tag": "Added", "text": "Added a /server command only the bot owner can run to see what servers the bot is in and any more info regaring the servers." }
+    ]
+  },
+  {
     "date": "2026-11-26",
     "title": "New Features",
     "changes": [
