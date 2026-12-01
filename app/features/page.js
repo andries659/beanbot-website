@@ -1,5 +1,6 @@
 import { features } from "../../content/features";
 import Emoji from "../../components/Emoji";
+import NewBadge from "../../components/NewBadge";
 
 export const metadata = { title: "Features" };
 
@@ -9,7 +10,10 @@ export default function Features() {
       <h1>Features</h1>
       {features.map((g) => (
         <section key={g.title}>
-          <h2><Emoji text={g.title} /></h2>
+          <h2>
+            <Emoji text={g.title} />
+            {g.new && <NewBadge />}
+          </h2>
           <p><Emoji text={g.blurb} /></p>
           <dl>
             {g.items.map((i) => (
@@ -17,6 +21,7 @@ export default function Features() {
                 <dt>
                   <Emoji text={i.name} />
                   {i.admin && <> <span className="tag">Admin</span></>}
+                  {i.new && <NewBadge />}
                 </dt>
                 <dd><Emoji text={i.text} /></dd>
               </div>
