@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { site } from "../content/site";
-import StatusDot from "../components/StatusDot";
+import NavLinks, { BrandLink } from "../components/NavLinks";
 import "./globals.css";
+import "./nav-minigames.css";
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -12,17 +12,16 @@ export const metadata = {
   description: site.tagline,
 };
 
+export const viewport = { themeColor: "#EEF3EC" };
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
         <header className="wrap bar">
-          <Link href="/" className="brand">{site.name}</Link>
-          <nav>
-            <Link href="/features">Features</Link>
-            <Link href="/changelog">Changelog</Link>
-            <Link href="/terms">Terms</Link>
-            <StatusDot />
+          <BrandLink name={site.name} />
+          <nav aria-label="Main">
+            <NavLinks />
           </nav>
         </header>
         {children}

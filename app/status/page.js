@@ -1,4 +1,5 @@
 import StatusBoard from "../../components/StatusBoard";
+import "./status.css";
 
 export const metadata = { title: "Status" };
 

@@ -50,12 +50,12 @@ async function loadDiscord() {
 }
 
 export function useStatus() {
-  const [status, setStatus] = useState({ bot: UNKNOWN, discord: UNKNOWN });
+  const [status, setStatus] = useState({ bot: UNKNOWN, discord: UNKNOWN, at: null });
   useEffect(() => {
     let alive = true;
     const run = async () => {
       const [bot, discord] = await Promise.all([loadBot(), loadDiscord()]);
-      if (alive) setStatus({ bot, discord });
+      if (alive) setStatus({ bot, discord, at: Date.now() });
     };
     run();
     const id = setInterval(run, 60000);

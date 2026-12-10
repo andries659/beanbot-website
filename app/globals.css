@@ -44,3 +44,36 @@ article{padding-bottom:16px;border-bottom:1px solid var(--line)}
 h2 .new-badge{width:52px;height:52px;margin-top:-14px;margin-bottom:-14px}
 @keyframes new-wiggle{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.new-badge{animation:none}}
+.sub{margin:20px 0 4px}
+.steps{margin:4px 0 0;padding-left:1.3rem}
+.steps.plain{list-style:none;padding-left:0}
+/* FAQ dropdowns: bean marker + gold line + smooth open/close */
+.faq details{position:relative;border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.faq details::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.faq details[open]::before{width:100%}
+.faq summary{display:flex;align-items:center;gap:14px;padding:14px 0;cursor:pointer;font-weight:700;list-style:none;transition:transform .2s ease,color .2s ease}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--pod);transform:translateX(4px)}
+.faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.faq summary::before{content:"";flex:none;width:12px;height:18px;border-radius:50%;background-color:var(--pod);background-image:linear-gradient(100deg,transparent 45%,rgba(28,43,34,.4) 45% 55%,transparent 55%);transform:rotate(25deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background-color .3s ease}
+.faq summary:hover::before{transform:rotate(60deg)}
+.faq details[open] summary::before{background-color:var(--gold);transform:rotate(205deg) scale(1.2)}
+.faq details::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease,content-visibility .4s allow-discrete}
+.faq details[open]::details-content{block-size:auto;opacity:1}
+.faq details p{margin:0;padding:0 0 16px 26px}
+@supports not selector(::details-content){.faq details[open] p{animation:faq-in .35s ease both}}
+@keyframes faq-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.faq details::before,.faq summary,.faq summary::before,.faq details::details-content{transition:none}.faq details[open] p{animation:none}}
+
+/* ---- mobile ---- */
+body{overflow-x:clip}
+.bar nav{flex-wrap:wrap;gap:2px 18px}
+.bar nav a{display:inline-block;padding:6px 0}
+@media(max-width:600px){
+  .bar{padding-top:14px;padding-bottom:14px}
+  .bar nav{width:100%;gap:0 16px;font-size:.95rem}
+  .btn{padding:12px 18px}
+  .hero h1{margin-top:40px}
+  h2{margin-top:32px}
+  .foot{margin-top:48px}
+}

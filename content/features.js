@@ -113,14 +113,20 @@ export const features = [
     ],
   },
   {
-    title: "<:hehe_sip:1429054759335235605> Fun",
-    blurb: "Commands just for fun. Please don't abuse them.",
+    title: "🎮 Minigames",
+    blurb: "Games to play in your server. The duel games are explained on the Minigames page.",
     items: [
-      { name: "/admire", text: "Admire a member." },
       { name: "/anagrams-start", text: "Start the anagrams minigame." },
       { name: "/anagrams-end", text: "End the anagrams minigame" },
       { name: "/anagrams-leaderboard", text: "Look at the leaderboard to see the top players for anagrams." },
       { name: "/anagrams-stats", text: "Check member stats for anagrams." },
+    ],
+  },
+  {
+    title: "<:hehe_sip:1429054759335235605> Fun",
+    blurb: "Commands just for fun. Please don't abuse them.",
+    items: [
+      { name: "/admire", text: "Admire a member." },
       { name: "/choose", text: "Give the bot options to choose from, for you, if you want to." },
       { name: "/coinflip", text: "Head or Tails?" },
       { name: "/exit", text: "Announce you're exiting chat." },

@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "Minigames",
+    "changes": [
+      { "tag": "Added", "text": "Three new two-player minigames: /higherlower, /combination and /guesscolor. Challenge another member and the game only starts once they accept. Invites expire after 5 minutes." },
+      { "tag": "Added", "text": "/higherlower: pick a range and a secret number, and your opponent guesses it with HIGHER or LOWER hints. Bigger ranges give more guesses." },
+      { "tag": "Added", "text": "/combination: you and your opponent each set a secret 4-digit code and take turns cracking each other's within 7 guesses, with 🟩 🟨 ⬛ feedback for every digit." },
+      { "tag": "Added", "text": "/guesscolor: pick a secret HEX colour. Your opponent gets 10 guesses with a colour preview, a hot/cold meter and extra hints on guesses 8, 9 and 10." },
+      { "tag": "Added", "text": "Secrets are entered in private pop-ups, you can only be in one minigame at a time, and either player can forfeit. Games with no moves for 10 minutes close automatically." }
+    ]
+  },
+  {
     "date": "2026-12-01",
     "title": "More New Features",
     "changes": [

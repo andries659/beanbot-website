@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useStatus } from "./useStatus";
 
-export default function StatusDot() {
+export default function StatusDot({ current = false }) {
   const { bot, discord } = useStatus();
   let state = "unknown";
   let label = "Status";
@@ -10,7 +10,7 @@ export default function StatusDot() {
   else if (bot.state === "warn" || discord.state === "warn" || discord.state === "down") [state, label] = ["warn", "Issues"];
   else if (bot.state === "up") [state, label] = ["up", "Online"];
   return (
-    <Link href="/status" className="status-link">
+    <Link href="/status" className="status-link" aria-current={current ? "page" : undefined}>
       <span className={`dot ${state}`} aria-hidden="true" />
       {label}
     </Link>

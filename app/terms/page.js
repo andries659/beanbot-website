@@ -1,4 +1,5 @@
 import { site } from "../../content/site";
+import "./terms.css";
 
 export const metadata = { title: "Terms of Service" };
 
@@ -12,17 +13,38 @@ const sections = [
   ["Contact", `Questions, data requests or bug reports: ${site.contactEmail} or the support server.`],
 ];
 
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export default function Terms() {
   return (
     <main className="wrap">
-      <h1>Terms of Service</h1>
-      <p className="meta">Last updated {site.termsUpdated}</p>
-      {sections.map(([title, text]) => (
-        <section key={title}>
-          <h2>{title}</h2>
-          <p>{text}</p>
-        </section>
-      ))}
+      <div className="tm-progress" aria-hidden="true" />
+      <header className="tm-head">
+        <h1>Terms of Service</h1>
+        <span className="tm-stamp">Last updated {site.termsUpdated}</span>
+      </header>
+
+      <div className="tm-layout">
+        <nav className="tm-toc" aria-label="Sections">
+          <p>On this page</p>
+          <ol>
+            {sections.map(([title]) => (
+              <li key={title}>
+                <a href={`#${slug(title)}`}>{title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="tm-body">
+          {sections.map(([title, text]) => (
+            <section key={title} id={slug(title)} className="tm-clause">
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </section>
+          ))}
+        </div>
+      </div>
     </main>
   );
 }
