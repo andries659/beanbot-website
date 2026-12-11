@@ -28,7 +28,7 @@ If you'd rather not touch your data variable, leave out `get_data` and it reads 
 It listens on `SERVER_PORT` / `API_PORT` if your host sets one, otherwise on **15548** (the port Wispbyte gave you).
 
 ## 4. Check it works
-Open `http://78.154.103.17:15548/health` in a browser. You should see `{"ok": true}`. Everything else needs the signed headers, so the browser can't read your data directly.
+Open `http://<your-bot-ip>:<port>/health` (the address and port your host gave you) in a browser. You should see `{"ok": true}`. Everything else needs the signed headers, so the browser can't read your data directly.
 
 ## 5. Match your bot's rules
 At the top of `dashboard_api.py` there are four things to adjust if they differ from your bot:
