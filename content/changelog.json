@@ -1,0 +1,68 @@
+[
+  {
+    "date": "2026-12-10",
+    "title": "Minigames",
+    "changes": [
+      { "tag": "Added", "text": "Three new two-player minigames: /higherlower, /combination and /guesscolor. Challenge another member and the game only starts once they accept. Invites expire after 5 minutes." },
+      { "tag": "Added", "text": "/higherlower: pick a range and a secret number, and your opponent guesses it with HIGHER or LOWER hints. Bigger ranges give more guesses." },
+      { "tag": "Added", "text": "/combination: you and your opponent each set a secret 4-digit code and take turns cracking each other's within 7 guesses, with 🟩 🟨 ⬛ feedback for every digit." },
+      { "tag": "Added", "text": "/guesscolor: pick a secret HEX colour. Your opponent gets 10 guesses with a colour preview, a hot/cold meter and extra hints on guesses 8, 9 and 10." },
+      { "tag": "Added", "text": "Secrets are entered in private pop-ups, you can only be in one minigame at a time, and either player can forfeit. Games with no moves for 10 minutes close automatically." }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "More New Features",
+    "changes": [
+      { "tag": "Added", "text": "Users can set their own rank card bg via the /nameplates command, which gives Among Us nameplates for fun." },
+      { "tag": "Added", "text": "Added a new /trivia command which only the server host can run for fun trivia questions." },
+      { "tag": "Added", "text": "Added NEW! tags for new commands/features added to the Features page." },
+      { "tag": "Added", "text": "Added a /server command only the bot owner can run to see what servers the bot is in and any more info regarding the servers." }
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "title": "New Features",
+    "changes": [
+      { "tag": "Added", "text": "Users can set their own rank card bg (Can be a GIF or Image, but you need to use the link)." },
+      { "tag": "Added", "text": "Added a new ticket system (Locked till 2027)." },
+      { "tag": "Changed", "text": "Changelogs now ping a set role for changelogs." }
+    ]
+  },
+  {
+    "date": "2026-10-12",
+    "title": "Simple Improvements",
+    "changes": [
+      { "tag": "Added", "text": "Using bombs now have a cooldown of 10 minutes." },
+      { "tag": "Changed", "text": "Streaks for daily rewards now have streak flames, not just the plain fire emoji." }
+    ]
+  },
+  {
+    "date": "2026-10-03",
+    "title": "Bug Fixes",
+    "changes": [
+      { "tag": "Fixed", "text": "Sneaky Gloves now properly work." },
+      { "tag": "Changed", "text": "Sneaky Gloves now have 3 uses, and only add 10% to the steal chance." },
+      { "tag": "Changed", "text": "Stock for items no longer is set for daily, but weekly." }
+    ]
+  },
+  {
+    "date": "2026-10-01",
+    "title": "Cooldown Changes (again)",
+    "changes": [
+      { "tag": "Changed", "text": "/beg cooldown is now 30 minutes (was 5 minutes)." }
+    ]
+  },
+  {
+    "date": "2026-09-30",
+    "title": "Monthly seasons & cooldown changes",
+    "changes": [
+      { "tag": "Added", "text": "Seasons reset on the 1st of every month. Your score is the beans you earn, not your balance, so spending in the shop never hurts your rank." },
+      { "tag": "Added", "text": "The top 5 players win a bean bonus when the season ends, paid straight into their balance." },
+      { "tag": "Added", "text": "/season shows standings and time left. /seasonhistory shows past winners." },
+      { "tag": "Changed", "text": "/steal cooldown is now 30 minutes (was 5)." },
+      { "tag": "Changed", "text": "/rob cooldown is now 2 hours (was 1)." },
+      { "tag": "Added", "text": "/gamble now has a 2-hour cooldown." }
+    ]
+  }
+]

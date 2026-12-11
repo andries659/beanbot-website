@@ -1,0 +1,2 @@
+/* Shared bean shape. Colour it with --b. */
+.bn{display:inline-block;width:.7em;height:1em;border-radius:50%;background-color:var(--b,var(--pod));background-image:linear-gradient(100deg,transparent 45%,rgba(var(--tint-rgb),.4) 45% 55%,transparent 55%)}

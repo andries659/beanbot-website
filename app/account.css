@@ -1,0 +1,36 @@
+/* Log in button / account chip in the header */
+.bar-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.acct{display:inline-flex;align-items:center;gap:8px;height:36px;border:2px solid var(--edge);border-radius:99px;font-weight:700;text-decoration:none;color:var(--ink);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease}
+.acct-login{padding:0 16px;background:var(--gold);box-shadow:2px 2px 0 var(--edge)}
+.acct-login:hover{transform:translate(-1px,-1px) rotate(-2deg);box-shadow:3px 3px 0 var(--edge);color:var(--ink)}
+.acct-user{padding:0 14px 0 3px;background:var(--surface)}
+.acct-user:hover{background:var(--gold);color:var(--on-gold);transform:rotate(-1.5deg)}
+.acct-user img{width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);object-fit:cover}
+.acct-user span{max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-user[aria-current="page"]{background:var(--gold)}
+.acct:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.acct-skel{width:84px;border-color:var(--line);background:linear-gradient(90deg,var(--skel-a),var(--skel-b),var(--skel-a));background-size:200% 100%;animation:acct-pulse 1.4s ease-in-out infinite}
+@keyframes acct-pulse{to{background-position:-200% 0}}
+@media(max-width:600px){
+  .bar-right{display:contents}
+  .bar .acct{order:1;margin-left:auto}
+  .bar nav{order:2}
+}
+@media(prefers-reduced-motion:reduce){.acct,.acct-skel{transition:none;animation:none}}
+
+/* ---- light / dark toggle ---- */
+.theme-toggle{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:2px solid var(--edge);border-radius:50%;background:var(--surface);cursor:pointer;overflow:hidden;font-size:1.05rem;line-height:1;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s ease}
+.theme-toggle:hover{transform:rotate(-18deg) scale(1.08);background:var(--gold)}
+.theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.theme-toggle span{grid-area:1/1;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+.tt-moon{opacity:0;transform:translateY(120%) rotate(-90deg)}
+:root[data-theme="dark"] .tt-sun{opacity:0;transform:translateY(-120%) rotate(90deg)}
+:root[data-theme="dark"] .tt-moon{opacity:1;transform:none}
+@media(max-width:600px){
+  .bar .theme-toggle{order:1;margin-left:auto}
+  .bar .acct{margin-left:8px}
+}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle span{transition:none}}
+
+/* circular reveal when switching theme (browsers with view transitions) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
