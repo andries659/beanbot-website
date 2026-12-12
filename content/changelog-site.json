@@ -1,0 +1,24 @@
+[
+  {
+    "date": "2026-12-11",
+    "title": "Website redesign",
+    "changes": [
+      { "tag": "Added", "text": "Users can now log into the website via the Log In button. This links your account to the bot to read the data saved to your User ID." },
+      { "tag": "Added", "text": "There is now a Light Mode and Dark mode toggle for those who have sensitive eyes." }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Website redesign",
+    "changes": [
+      { "tag": "Added", "text": "New Minigames page with guides for Higher or Lower, Guess the Combination and Guess the Colour, plus duel rules and an FAQ." },
+      { "tag": "Added", "text": "Catch-the-bean mini game on the home page." },
+      { "tag": "Added", "text": "Search, an admin filter, category chips and click-to-copy commands on the Features page." },
+      { "tag": "Added", "text": "Separate changelogs for the bot and for the website." },
+      { "tag": "Changed", "text": "Every page now has its own look and animations, and the Status page has a live heartbeat banner." },
+      { "tag": "Changed", "text": "The Terms page now has a table of contents and a reading progress bar." },
+      { "tag": "Changed", "text": "Anagrams now has its own card on the Minigames page, and its commands moved from Fun to a Minigames group on the Features page." },
+      { "tag": "Fixed", "text": "All pages now work properly on phones, including the navigation bar." }
+    ]
+  }
+]

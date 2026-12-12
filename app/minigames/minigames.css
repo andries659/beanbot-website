@@ -1,0 +1,139 @@
+/* Minigames page only. Uses the site's variables (--ink, --pod, --gold, --line). */
+html:has(.mg-page){scroll-behavior:smooth}
+
+/* ---------- hero ---------- */
+.mg-hero{position:relative;isolation:isolate;overflow:hidden;margin:32px 0 20px;padding:40px 32px 28px;border-radius:16px;background:var(--panel);color:var(--on-panel)}
+.mg-hero h1{margin:0 0 8px;color:var(--on-panel-hi)}
+.mg-hero .meta{color:var(--gold)}
+.mg-hero .lead{margin:8px 0 0}
+.mg-hero .new-badge{width:60px;height:60px;margin:-14px 0 -14px 10px}
+.mg-pad{display:inline-block;animation:mg-wiggle 2.4s ease-in-out infinite;transform-origin:50% 70%}
+@keyframes mg-wiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg) scale(1.1)}}
+
+.mg-bean{display:inline-block;width:.7em;height:1em;border-radius:50%;background-color:var(--b,var(--pod));background-image:linear-gradient(100deg,transparent 45%,rgba(var(--tint-rgb),.4) 45% 55%,transparent 55%)}
+.mg-float{position:absolute;z-index:-1;left:var(--x);bottom:-50px;font-size:var(--s);opacity:.5;animation:mg-drift var(--t) linear var(--d) infinite}
+@keyframes mg-drift{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-460px) rotate(calc(var(--r) + 260deg))}}
+
+.mg-arena{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.mg-fighter{font-size:2.4rem;animation:mg-bump-l 2.4s ease-in-out infinite}
+.mg-fighter.r{animation-name:mg-bump-r}
+@keyframes mg-bump-l{0%,100%{transform:translateX(-22px) rotate(-14deg)}45%,55%{transform:translateX(12px) rotate(12deg)}}
+@keyframes mg-bump-r{0%,100%{transform:translateX(22px) rotate(14deg)}45%,55%{transform:translateX(-12px) rotate(-12deg)}}
+.mg-vs{font-family:var(--font-head),sans-serif;font-weight:800;font-size:1.7rem;color:var(--gold);animation:mg-spark 2.4s ease-in-out infinite}
+@keyframes mg-spark{0%,35%,65%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.5) rotate(6deg);text-shadow:0 0 18px var(--gold)}}
+
+/* ---------- game select ---------- */
+.mg-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.mg-tile{--soft:color-mix(in srgb,var(--accent) 55%,var(--mixw));display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;padding:14px 10px;border:2px solid var(--edge);border-radius:12px;background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--ink);font-weight:700;text-align:center;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.mg-tile small{font-size:.7rem;letter-spacing:.1em;opacity:.8}
+.mg-tile .ic{font-size:1.8rem;line-height:1.3;display:inline-block}
+.mg-tile:hover,.mg-tile:focus-visible{transform:translateY(-6px) rotate(-2deg);box-shadow:0 6px 0 var(--edge)}
+.mg-tile:hover .ic{animation:mg-hop .5s ease}
+@keyframes mg-hop{40%{transform:translateY(-8px) scale(1.25) rotate(10deg)}}
+
+/* ---------- game cards ---------- */
+.mg-card{--soft:color-mix(in srgb,var(--accent) 55%,var(--mixw));position:relative;margin:40px 0 0;padding:26px 28px 28px;border:2px solid var(--edge);border-top:12px solid var(--accent);border-radius:14px;background:var(--surface);box-shadow:6px 6px 0 var(--edge);scroll-margin-top:24px;transition:transform .25s ease,box-shadow .25s ease}
+.mg-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--edge)}
+.mg-no{position:absolute;right:20px;top:8px;font-family:var(--font-head),sans-serif;font-weight:800;font-size:4.2rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--accent);opacity:.55;pointer-events:none}
+.mg-head{display:flex;align-items:center;gap:16px}
+.mg-head h2{margin:0;padding-right:4.5rem}
+.mg-head p{margin:4px 0 0}
+.mg-emoji{flex:none;display:grid;place-items:center;width:64px;height:64px;font-size:2rem;border:2px solid var(--edge);border-radius:16px;background:var(--soft);transform:rotate(-6deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.mg-card:hover .mg-emoji{transform:rotate(8deg) scale(1.1)}
+
+.mg-cmd{display:flex;align-items:center;gap:10px;margin:20px 0 0;padding:14px 18px;border-radius:10px;background:var(--panel);color:var(--on-panel);overflow-x:auto}
+.mg-cmd::before{content:"›";color:var(--gold);font-weight:800}
+.mg-cmd code{display:inline-block;overflow:hidden;white-space:nowrap;padding-right:2px;border-right:2px solid var(--gold);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;animation:mg-caret 1s steps(1) infinite}
+.mg-card:hover .mg-cmd code{animation:mg-type .9s steps(var(--n)) backwards,mg-caret 1s steps(1) .9s infinite}
+@keyframes mg-type{from{max-width:0}to{max-width:calc(var(--n) * 1ch + 2ch)}}
+@keyframes mg-caret{50%{border-right-color:transparent}}
+
+.mg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 32px}
+.mg-card h3{margin:22px 0 10px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pod)}
+.mg-card h3 small{font-weight:500;text-transform:none;letter-spacing:0;opacity:.9}
+
+.mg-steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.mg-steps li{counter-increment:s;position:relative;padding:0 0 12px 40px;min-height:28px}
+.mg-steps li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--edge);border-radius:50%;background:var(--soft);font-family:var(--font-head),sans-serif;font-size:.8rem;font-weight:800}
+.mg-steps li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:2px;width:2px;background:var(--line)}
+
+.mg-rules{list-style:none;margin:0;padding:0}
+.mg-rules li{position:relative;padding:0 0 8px 26px}
+.mg-rules li::before{content:"";position:absolute;left:2px;top:.4em;width:9px;height:13px;border:1.5px solid var(--edge);border-radius:50%;background:var(--soft);transform:rotate(25deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.mg-rules li:hover::before{transform:rotate(205deg) scale(1.3)}
+
+.mg-fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.mg-fb li{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);transition:transform .2s ease}
+.mg-fb li:hover{transform:scale(1.03) rotate(-1deg)}
+.mg-fb .ic{display:inline-block;font-size:1.5rem;animation:mg-pop 2.8s ease-in-out calc(var(--i) * .3s) infinite}
+@keyframes mg-pop{0%,80%,100%{transform:scale(1)}90%{transform:scale(1.35) rotate(8deg)}}
+
+.mg-meter{display:flex;flex-wrap:wrap;gap:8px 0;margin:0;padding:0;list-style:none}
+.mg-meter li{display:flex;align-items:center}
+.mg-meter .pill{padding:6px 14px;border:2px solid var(--edge);border-radius:99px;background:var(--soft);font-size:.9rem;font-weight:700;animation:mg-chip .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 90ms) backwards}
+.mg-meter li:not(:last-child)::after{content:"→";padding:0 8px;font-weight:800;color:var(--pod)}
+@keyframes mg-chip{from{opacity:0;transform:scale(.4) translateY(10px)}}
+
+.mg-hints{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.mg-hints li{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1.5px dashed var(--edge);border-radius:10px;cursor:help}
+.mg-hints li:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mg-lock{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:2px solid var(--edge);border-radius:99px;background:var(--gold);font-size:.85rem;font-weight:800;white-space:nowrap}
+.mg-lock::before{content:"🔒"}
+.mg-hint-text{filter:blur(5px);user-select:none;transition:filter .35s ease}
+.mg-hints li:hover .mg-hint-text,.mg-hints li:focus .mg-hint-text{filter:none;user-select:auto}
+.mg-hints li:hover .mg-lock,.mg-hints li:focus .mg-lock{animation:mg-shake .4s ease}
+.mg-hints li:hover .mg-lock::before,.mg-hints li:focus .mg-lock::before{content:"🔓"}
+@keyframes mg-shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media(hover:none){.mg-hint-text{filter:none}.mg-lock::before{content:"🔓"}}
+
+.mg-tip{position:relative;max-width:none;margin:24px 0 0;padding:12px 16px 12px 46px;border:2px solid var(--edge);border-radius:10px;background:var(--gold);transform:rotate(-1deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mg-tip::before{content:"💡";position:absolute;left:14px;top:10px;font-size:1.4rem;animation:mg-bulb 3s ease-in-out infinite}
+.mg-tip:hover{transform:rotate(0) scale(1.01)}
+@keyframes mg-bulb{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px #fff) brightness(1.25)}}
+
+/* ---------- duel rules ---------- */
+.mg-duel{counter-reset:r;margin-top:56px}
+.mg-rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.mg-rule{counter-increment:r;position:relative;overflow:hidden;padding:18px 18px 16px;border:2px solid var(--edge);border-radius:12px;background:var(--surface);transition:transform .25s ease,box-shadow .25s ease}
+.mg-rule::before{content:counter(r);position:absolute;right:10px;top:-12px;font-family:var(--font-head),sans-serif;font-size:5rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px var(--line);pointer-events:none;transition:-webkit-text-stroke-color .25s}
+.mg-rule:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 6px 0 var(--edge)}
+.mg-rule:hover::before{-webkit-text-stroke-color:var(--gold)}
+.mg-rule strong{position:relative;display:block;font-family:var(--font-head),sans-serif;font-size:1.1rem}
+.mg-rule p{position:relative;margin:6px 0 0}
+
+/* ---------- scroll reveal (only where supported) ---------- */
+@supports (animation-timeline:view()){
+  .mg-card,.mg-rule{animation:mg-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@keyframes mg-rise{from{opacity:0;transform:translateY(40px) scale(.97)}}
+
+@media(max-width:600px){.mg-hero{padding:28px 20px 22px}.mg-card{padding:22px 18px 22px}.mg-head{align-items:flex-start}.mg-no{font-size:3rem}}
+@media(prefers-reduced-motion:reduce){
+  html:has(.mg-page){scroll-behavior:auto}
+  .mg-page *,.mg-page *::before,.mg-page *::after{animation:none!important;transition:none!important}
+}
+
+.mg-cmd code{flex:none}
+@media(max-width:600px){
+  .mg-hero{margin-top:20px}
+  .mg-hero .new-badge{width:48px;height:48px;margin:-10px 0 -10px 6px}
+  .mg-card{margin-top:32px;box-shadow:4px 4px 0 var(--edge)}
+  .mg-head{gap:12px}
+  .mg-emoji{width:52px;height:52px;font-size:1.6rem;border-radius:14px}
+  .mg-no{right:14px;top:6px;font-size:2.4rem}
+  .mg-head h2{padding-right:2.2rem;font-size:1.3rem}
+  .mg-cmd{padding:12px 14px}
+  .mg-select{grid-template-columns:repeat(2,1fr)}
+  .mg-tip{padding-left:42px}
+  .mg-hints li{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:600px){.mg-select li:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* command list (used by games without duel-style rules, like Anagrams) */
+.mg-cmds{display:grid;gap:6px;margin:0}
+.mg-cmdrow{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;align-items:center;gap:4px 14px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);transition:transform .2s ease,border-color .2s ease}
+.mg-cmdrow:hover{transform:translateX(4px);border-color:var(--edge)}
+.mg-cmdrow dt{font-weight:700}
+.mg-cmdrow dd{margin:0}
+.mg-cmdrow code{padding:2px 9px;border-radius:7px;background:var(--panel);color:var(--on-panel);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;overflow-wrap:anywhere}
+@media(max-width:600px){.mg-cmdrow{grid-template-columns:1fr}}

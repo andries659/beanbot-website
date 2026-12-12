@@ -1,0 +1,81 @@
+/* The Minigames nav link: shimmering pill, rippling letters, and a pair of 👀 that flies around it
+   trying to get you to click. */
+.bar nav a.nav-mini{position:relative;display:inline-block;margin:0 8px;padding:2px 0;color:var(--ink)}
+
+.nm-pill{position:relative;display:inline-flex;overflow:hidden;padding:3px 14px;border:2px solid var(--edge);border-radius:99px;background:linear-gradient(120deg,var(--pill-a),var(--pill-b));box-shadow:2px 2px 0 var(--edge);font-family:var(--font-head),sans-serif;font-weight:800;letter-spacing:.03em;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s ease,box-shadow .25s ease}
+.nm-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);translate:-120% 0;animation:nm-sheen 4.5s ease-in-out infinite;pointer-events:none}
+.nm-pill span{display:inline-block;animation:nm-wave 4.5s ease-in-out calc(var(--i) * .09s) infinite}
+@keyframes nm-sheen{0%,55%{translate:-120% 0}85%,100%{translate:120% 0}}
+@keyframes nm-wave{0%,40%,100%{color:var(--ink);translate:0 0}10%{color:var(--pod);translate:0 -2px}22%{color:var(--gold-text-2);translate:0 0}}
+
+.bar nav a.nav-mini:hover{color:var(--ink)}
+.nav-mini:hover .nm-pill,.nav-mini:focus-visible .nm-pill{background:var(--gold);transform:rotate(-3deg) scale(1.06);box-shadow:3px 3px 0 var(--edge)}
+.nav-mini:hover .nm-pill span,.nav-mini:focus-visible .nm-pill span{animation:nm-hop .5s ease calc(var(--i) * .04s) 1}
+@keyframes nm-hop{40%{translate:0 -5px;color:var(--pod)}}
+.nav-mini:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:99px}
+
+/* ---- the eyes ----
+   .nm-eye flies between spots around the pill (percentages of the link's box),
+   .eyes flips to face where it's looking, bobs like it's hovering, and blinks. */
+.nm-eye{position:absolute;left:96%;top:-24%;z-index:2;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 0 3px rgba(224,165,38,.9));animation:nm-fly 9s infinite}
+.eyes{display:block;font-size:17px;line-height:1;animation:nm-face 9s ease-in-out infinite,nm-bob 1.3s ease-in-out infinite,nm-blink 3.6s ease-in-out infinite}
+.nav-mini:hover .nm-eye,.nav-mini:focus-visible .nm-eye{animation-play-state:paused;scale:1.4}
+.nm-eye{transition:scale .25s cubic-bezier(.34,1.56,.64,1)}
+
+@keyframes nm-fly{
+  0%,10%{left:96%;top:-24%;animation-timing-function:cubic-bezier(.5,-.3,.4,1.3)}  /* waiting top-right, then swoops left */
+  22%,30%{left:4%;top:-30%;animation-timing-function:cubic-bezier(.6,0,.3,1.4)}     /* top-left, looks around, then dives */
+  42%,50%{left:14%;top:140%;animation-timing-function:ease-in-out}                    /* under the pill, looks around */
+  62%,70%{left:90%;top:145%;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}     /* zips right, then up beside the button */
+  78%{left:112%;top:50%}
+  82%{left:106%;top:50%}                                                              /* three pokes: "click it!" */
+  86%{left:113%;top:50%}
+  90%{left:106%;top:50%}
+  94%{left:113%;top:50%;animation-timing-function:ease-in-out}
+  100%{left:96%;top:-24%}
+}
+/* scale: 1 = looking left, -1 = looking right (so it glances at the button and away) */
+@keyframes nm-face{
+  0%,3%{scale:1 1}
+  4.5%,6%{scale:-1 1}
+  7.5%,21%{scale:1 1}
+  23%,43%{scale:-1 1}
+  44.5%{scale:1 1}
+  46%,60%{scale:-1 1}
+  62%,100%{scale:1 1}
+}
+@keyframes nm-bob{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -3px;rotate:8deg}}
+@keyframes nm-blink{0%,88%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+
+@media(max-width:600px){
+  .bar nav a.nav-mini{margin:4px 10px 4px 4px}
+  .nm-pill{padding:3px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nm-eye,.nm-pill::after,.nm-pill span,.eyes{animation:none!important}
+  .nm-eye,.nm-pill{transition:none}
+}
+
+/* ---- "you are here" marker: a gold line with a bean sitting on it ---- */
+.brand,.bar nav a{position:relative}
+.brand[aria-current="page"]::after,
+.bar nav a[aria-current="page"]:not(.nav-mini)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;border-radius:4px;background:var(--gold);transform-origin:left;animation:nv-draw .45s cubic-bezier(.2,.8,.2,1) backwards}
+.brand[aria-current="page"]::before,
+.bar nav a[aria-current="page"]::before{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:12px;margin-left:-4.5px;border:1.5px solid var(--edge);border-radius:50%;background:var(--pod);rotate:25deg;animation:nv-bean .6s cubic-bezier(.34,1.56,.64,1) .15s backwards}
+@keyframes nv-draw{from{transform:scaleX(0)}}
+@keyframes nv-bean{from{scale:0;rotate:-120deg}}
+
+/* the Minigames pill: pressed in and gold when you're on that page; the eyes have done their job */
+.nav-mini[aria-current="page"] .nm-pill{background:var(--gold);transform:translate(1px,1px);box-shadow:inset 0 3px 0 rgba(var(--tint-rgb),.22),1px 1px 0 var(--edge)}
+.nav-mini[aria-current="page"]:hover .nm-pill{transform:translate(1px,1px)}
+.nav-mini[aria-current="page"] .nm-eye{display:none}
+.bar nav a.nav-mini[aria-current="page"]::before{display:none}
+
+@media(max-width:600px){
+  .brand[aria-current="page"]::after,.bar nav a[aria-current="page"]:not(.nav-mini)::after{bottom:0}
+  .bar nav a[aria-current="page"]::before{bottom:-4px}
+  .bar nav{row-gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand::before,.brand::after,.bar nav a::before,.bar nav a::after{animation:none!important}
+}
