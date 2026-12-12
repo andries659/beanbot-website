@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-12",
+    "title": "Website redesign",
+    "changes": [
+      { "tag": "Changed", "text": "The dashboard now displays an Admin tag per server for members with Administrator perms to change bot settings on the website to the bot." },
+      { "tag": "Added", "text": "Catalog page now displays all items, collectibles, drop rates and gag items available." }
+    ]
+  },
+  {
     "date": "2026-12-11",
     "title": "Website redesign",
     "changes": [
