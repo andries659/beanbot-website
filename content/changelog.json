@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-12",
-    "title": "Minigames",
+    "title": "Per Server Settings",
     "changes": [
       { "tag": "Added", "text": "Bot config can now be set per server. This is becausethe bot is kinda public and in certain servers." }
     ]
