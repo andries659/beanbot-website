@@ -31,24 +31,19 @@ export const features = [
   },
   {
     title: "<:shop:1551908753484419142> Shop and items",
-    blurb: "Server boosters get 20% off. Weekend sales (Fri to Sun) take 15% off everything, and there's a featured deal every day.",
+    blurb: "Server boosters get 20% off. Weekend sales (Fri to Sun) take 15% off everything, and there's a featured deal every day. See the Catalog page for every item.",
     items: [
-      { name: "/shop", text: "Browse the catalogue." },
+      { name: "/shop", text: "Browse the items for sale." },
       { name: "/buy", text: "Buy one or more items." },
       { name: "/inventory", text: "See the items you own." },
       { name: "/use", text: "Use an item from your inventory." },
-      { name: "<:crate:1551902714487775242> Crates", text: "Open them for beans." },
-      { name: "<:xp_boost:1551904506663665725> XP booster", text: "Doubles your XP for a while." },
-      { name: "<:shield:1551903886829297715> Shield", text: "Blocks one bomb or one robbery, then breaks." },
-      { name: "<:sneaky_gloves:1551904966975688825> Sneaky Gloves", text: "+20% success chance on /steal while you own them." },
-      { name: "<:bomb_1min:1551906509313810453> Bombs", text: "Time out another member for a set number of minutes." },
     ],
   },
   {
     title: "<:rob:1551909538725371904> Risky business",
     blurb: "High reward, real consequences.",
     items: [
-      { name: "/steal", text: "Take 10 to 30% of someone's beans. Fail and you pay a fine. 30-minute cooldown. The victim gets a DM." },
+      { name: "/steal", text: "Take 10 to 30% of someone's beans. Fail and you pay a fine. You and the victim both need at least 150 beans. 30-minute cooldown. The victim gets a DM." },
       { name: "/rob", text: "Rob the bank for a big payout, with a 40% chance of success. 2-hour cooldown." },
       { name: "/gamble", text: "Double or nothing on a 50/50. 2-hour cooldown." },
     ],

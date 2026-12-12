@@ -24,6 +24,7 @@ export default function NavLinks() {
   return (
     <>
       <Link href="/features" aria-current={cur("/features")}>Features</Link>
+      <Link href="/catalog" aria-current={cur("/catalog")}>Catalog</Link>
       <Link href="/minigames" className="nav-mini" aria-label="Minigames" aria-current={cur("/minigames")}>
         <span className="nm-pill" aria-hidden="true">
           {MINIGAMES.map((c, i) => (
