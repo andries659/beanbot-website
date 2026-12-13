@@ -6,6 +6,7 @@ import { usePolling } from "./usePolling";
 import { formatValue, same, validateDraft } from "../lib/settings.mjs";
 import { avatarUrl } from "../lib/ids";
 import { num, prettyDate, stamp } from "../lib/format";
+import Expander from "./Expander";
 
 const ICON = { text: "#", announcement: "📢", voice: "🔊", stage: "🎙️", forum: "🗂️" };
 const chLabel = (c) => `${ICON[c.type] ?? "#"} ${c.name}`;
@@ -349,7 +350,7 @@ export default function AdminPanel({ guildId, initial }) {
           <h2>Past seasons</h2>
           <div className="panel-seasons">
             {history.filter((h) => h.top.length).map((h) => (
-              <details key={h.id} open={h === history.find((x) => x.top.length)}>
+              <Expander key={h.id} open={h === history.find((x) => x.top.length)}>
                 <summary>{h.id}</summary>
                 <ol>
                   {h.top.map((t, i) => (
@@ -362,7 +363,7 @@ export default function AdminPanel({ guildId, initial }) {
                     </li>
                   ))}
                 </ol>
-              </details>
+              </Expander>
             ))}
           </div>
         </section>

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { LiveBadge } from "./LiveNumber";
 import { usePolling } from "./usePolling";
+import Expander from "./Expander";
 
 const STARS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
 const date = (iso) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "");
@@ -219,10 +220,10 @@ function Ticket({ t, api, send, busy }) {
           </p>
         </div>
       )}
-      <details onToggle={load}>
+      <Expander onToggle={load}>
         <summary>Transcript</summary>
         <pre>{lines ? lines.join("\n") || "(empty)" : "Loading…"}</pre>
-      </details>
+      </Expander>
     </li>
   );
 }

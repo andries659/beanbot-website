@@ -55,10 +55,8 @@
 .panel-stock li>span{grid-row:span 2;font-size:1.5rem}
 .panel-stock em{font-style:normal;font-size:.85rem;color:var(--muted)}
 .panel-stock li.out em{color:#E2574A;font-weight:700}
-.panel-seasons{display:grid;gap:8px}
-.panel-seasons details{border:2px solid var(--edge);border-radius:12px;background:var(--surface)}
-.panel-seasons summary{padding:10px 16px;font-weight:800;cursor:pointer}
-.panel-seasons ol{margin:0;padding:0 16px 10px;list-style:none}
+.panel-seasons{display:grid}
+.panel-seasons ol{margin:0;padding:0 0 16px 26px;list-style:none}
 .panel-seasons li{display:grid;grid-template-columns:2.2rem 28px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .panel-seasons img{border-radius:50%}
 .panel-seasons em{font-style:normal;color:var(--muted);font-size:.9rem}
@@ -109,7 +107,6 @@
 .tk-msg.error{background:var(--alert)}
 .panel-audit li.tk-ticket{display:block;overflow-wrap:anywhere}
 .tk-ticket p{margin:2px 0;max-width:none}
-.tk-ticket summary{cursor:pointer;font-weight:700}
 .tk-ticket pre{max-height:320px;overflow:auto;padding:10px 12px;border-radius:10px;background:var(--field);font-size:.8rem;white-space:pre-wrap}
 .tk-edit{display:grid;gap:8px;margin:8px 0}
 .tk-edit label{display:grid;gap:2px;font-weight:700}
@@ -136,11 +133,20 @@
   .db-page select option:checked{font-weight:800}
   .db-page optgroup{font-size:.8rem}
 }
-/* expanding sections (transcripts, history), like the FAQ */
-.db-page details::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease,content-visibility .4s allow-discrete}
-.db-page details[open]::details-content{block-size:auto;opacity:1}
-.db-page{interpolate-size:allow-keywords}
 @media(prefers-reduced-motion:reduce){
-  .db-page select,.db-page select::picker-icon,.db-page select::picker(select),.db-page select option,.db-page details::details-content{transition:none!important}
+  .db-page select,.db-page select::picker-icon,.db-page select::picker(select),.db-page select option{transition:none!important}
   .db-page select:hover{transform:none}
 }
+
+/* past seasons + transcripts: same look as the FAQ dropdowns (globals.css) */
+.panel-seasons details,.tk-ticket details{position:relative;border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.panel-seasons details::before,.tk-ticket details::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.panel-seasons details[open]::before,.tk-ticket details[open]::before{width:100%}
+.panel-seasons details > summary,.tk-ticket details > summary{display:flex;align-items:center;gap:14px;padding:14px 0;cursor:pointer;font-weight:700;list-style:none;transition:transform .2s ease,color .2s ease}
+.panel-seasons details > summary::-webkit-details-marker,.tk-ticket details > summary::-webkit-details-marker{display:none}
+.panel-seasons details > summary:hover,.tk-ticket details > summary:hover{color:var(--pod);transform:translateX(4px)}
+.panel-seasons details > summary:focus-visible,.tk-ticket details > summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.panel-seasons details > summary::before,.tk-ticket details > summary::before{content:"";flex:none;width:12px;height:18px;border-radius:50%;background-color:var(--pod);background-image:linear-gradient(100deg,transparent 45%,rgba(var(--tint-rgb),.4) 45% 55%,transparent 55%);transform:rotate(25deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background-color .3s ease}
+.panel-seasons details > summary:hover::before,.tk-ticket details > summary:hover::before{transform:rotate(60deg)}
+.panel-seasons details[open] summary::before,.tk-ticket details[open] summary::before{background-color:var(--gold);transform:rotate(205deg) scale(1.2)}
+@media(prefers-reduced-motion:reduce){.panel-seasons details::before,.panel-seasons summary,.panel-seasons summary::before,.tk-ticket details::before,.tk-ticket summary,.tk-ticket summary::before{transition:none}}
