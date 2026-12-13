@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { getSession } from "../../lib/session";
-import { getMember, lookupGuilds } from "../../lib/bot";
+import { getAllServers, getMember, lookupGuilds } from "../../lib/bot";
 import ServerList from "../../components/ServerList";
 import { avatarUrl } from "../../lib/ids";
 import { originFrom } from "../../lib/origin";
@@ -63,6 +63,7 @@ export default async function Dashboard({ searchParams }) {
   } catch {
     down = true;
   }
+  const isBotOwner = await getAllServers(session.uid).then((r) => r.status === 200).catch(() => false);
   const servers = guilds.map((g, i) => ({
     id: g.id,
     name: g.name,
@@ -84,6 +85,10 @@ export default async function Dashboard({ searchParams }) {
           <button type="submit" className="db-logout">Log out</button>
         </form>
       </header>
+
+      {isBotOwner && (
+        <p><Link className="btn" href="/dashboard/servers">All bot servers and risk ratings</Link></p>
+      )}
 
       {down && (
         <p className="db-alert" role="alert">
