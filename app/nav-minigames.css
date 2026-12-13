@@ -1,6 +1,5 @@
 /* The Minigames nav link: shimmering pill, rippling letters, and a pair of 👀 that flies around it
    trying to get you to click. */
-.bar nav a.nav-mini{position:relative;display:inline-block;margin:0 8px;padding:2px 0;color:var(--ink)}
 
 .nm-pill{position:relative;display:inline-flex;overflow:hidden;padding:3px 14px;border:2px solid var(--edge);border-radius:99px;background:linear-gradient(120deg,var(--pill-a),var(--pill-b));box-shadow:2px 2px 0 var(--edge);font-family:var(--font-head),sans-serif;font-weight:800;letter-spacing:.03em;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s ease,box-shadow .25s ease}
 .nm-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);translate:-120% 0;animation:nm-sheen 4.5s ease-in-out infinite;pointer-events:none}
@@ -47,10 +46,6 @@
 @keyframes nm-bob{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -3px;rotate:8deg}}
 @keyframes nm-blink{0%,88%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
 
-@media(max-width:600px){
-  .bar nav a.nav-mini{margin:4px 10px 4px 4px}
-  .nm-pill{padding:3px 12px}
-}
 @media(prefers-reduced-motion:reduce){
   .nm-eye,.nm-pill::after,.nm-pill span,.eyes{animation:none!important}
   .nm-eye,.nm-pill{transition:none}
@@ -71,11 +66,6 @@
 .nav-mini[aria-current="page"] .nm-eye{display:none}
 .bar nav a.nav-mini[aria-current="page"]::before{display:none}
 
-@media(max-width:600px){
-  .brand[aria-current="page"]::after,.bar nav a[aria-current="page"]:not(.nav-mini)::after{bottom:0}
-  .bar nav a[aria-current="page"]::before{bottom:-4px}
-  .bar nav{row-gap:8px}
-}
 @media(prefers-reduced-motion:reduce){
   .brand::before,.brand::after,.bar nav a::before,.bar nav a::after{animation:none!important}
 }

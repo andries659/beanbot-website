@@ -17,10 +17,6 @@ h1{font-size:clamp(2rem,6vw,3rem);margin:48px 0 8px}
 h2{font-size:1.5rem;margin:40px 0 8px}
 h3{font-size:1.15rem;margin:4px 0}
 p{max-width:64ch}
-.bar{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.bar nav{display:flex;gap:20px}
-.bar nav a{text-decoration:none;color:var(--ink)}
-.bar nav a:hover{color:var(--pod)}
 .brand{font-family:var(--font-head),sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
 .hero h1{font-size:clamp(2.6rem,9vw,5.2rem);margin:64px 0 16px;max-width:12ch}
 .lead{font-size:1.2rem}
@@ -41,7 +37,6 @@ dl{margin:16px 0 0}
 article{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px;padding-top:20px;padding-bottom:32px;border-top:1px solid var(--line);font-size:.9rem}
 @media(max-width:600px){.row{grid-template-columns:1fr;gap:2px}}
-.bar{flex-wrap:wrap;gap:8px 20px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#8A968C;margin-right:8px}
 .dot.up{background:#2F9E5B}
 .dot.warn{background:var(--gold)}
@@ -75,11 +70,7 @@ h2 .new-badge{width:52px;height:52px;margin-top:-14px;margin-bottom:-14px}
 
 /* ---- mobile ---- */
 body{overflow-x:clip}
-.bar nav{flex-wrap:wrap;gap:2px 18px}
-.bar nav a{display:inline-block;padding:6px 0}
 @media(max-width:600px){
-  .bar{padding-top:14px;padding-bottom:14px}
-  .bar nav{width:100%;gap:0 16px;font-size:.95rem}
   .btn{padding:12px 18px}
   .hero h1{margin-top:40px}
   h2{margin-top:32px}

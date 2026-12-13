@@ -1,12 +1,11 @@
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { site } from "../content/site";
-import NavLinks, { BrandLink } from "../components/NavLinks";
-import AccountMenu from "../components/AccountMenu";
-import ThemeToggle from "../components/ThemeToggle";
+import SiteHeader from "../components/SiteHeader";
 import "./globals.css";
 import "./nav-minigames.css";
 import "./account.css";
 import "./dark.css";
+import "./navbar.css";
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -33,16 +32,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <header className="wrap bar">
-          <BrandLink name={site.name} />
-          <div className="bar-right">
-            <nav aria-label="Main">
-              <NavLinks />
-            </nav>
-            <ThemeToggle />
-            <AccountMenu />
-          </div>
-        </header>
+        <SiteHeader name={site.name} />
         {children}
         <footer className="wrap foot">
           <span>{site.name} is not affiliated with Discord.</span>
