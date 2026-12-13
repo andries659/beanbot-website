@@ -1,9 +1,10 @@
 [
   {
     "date": "2026-12-13",
-    "title": "Tickets on the dashboard",
+    "title": "Tickets on the dashboard & Server Listings",
     "changes": [
-      { "tag": "Added", "text": "Admins can now manage ticket settings, read transcripts, check staff reputation and edit or remove reviews from the Admin tab." }
+      { "tag": "Added", "text": "Admins can now manage ticket settings, read transcripts, check staff reputation and edit or remove reviews from the Admin tab." },
+      { "tag": "Added", "text": "The bot owner can now view which servers the bot is in. This also comes with risk warning as well depending on certain aspects of the server." }
     ]
   },
   {
