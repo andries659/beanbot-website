@@ -193,7 +193,7 @@ function Ticket({ t, api, send, busy }) {
   return (
     <li className="tk-ticket">
       <p>
-        <strong>#{t.id} {t.category}</strong> from {t.user}. {t.closed ? "Closed" : "Open"}, {t.staff ? `claimed by ${t.staff}` : "unclaimed"}.{" "}
+        <strong>#{t.number ?? t.id} {t.category}</strong> from {t.user}. {t.closed ? "Closed" : "Open"}, {t.staff ? `claimed by ${t.staff}` : "unclaimed"}.{" "}
         <a href={t.threadUrl} target="_blank" rel="noreferrer">Open in Discord</a> <small>{date(t.createdAt)}</small>
       </p>
       {t.review && (

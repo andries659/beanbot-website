@@ -62,7 +62,7 @@ class TicketRoutes:
         rating = t.get("rating")
         history = t.get("rating_history") or []
         return {
-            "id": t["id"],
+            "id": t["id"], "number": t.get("number", t["id"]),
             "category": t.get("category", "?"),
             "user": self._name(guild, t["user_id"]),
             "staffId": _sid(t.get("staff_id")),
