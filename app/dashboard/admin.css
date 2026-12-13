@@ -96,3 +96,20 @@
   .ad-hero,.ad-chips li,.ad-toast{animation:none!important}
   .ad-savebar,.ad-row,.ad-btn{transition:none!important}
 }
+
+/* section switcher + tickets */
+.ad-nav{display:flex;gap:8px;margin:0 0 14px}
+.ad-nav a{padding:5px 16px;border:2px solid var(--edge);border-radius:99px;color:var(--ink);font-weight:800;text-decoration:none}
+.ad-nav a[aria-current]{background:var(--gold);color:var(--on-gold)}
+.ad-row input[type="text"],.tk-edit input,.tk-edit select,.tk-edit textarea{width:100%;padding:8px 12px;border:2px solid var(--edge);border-radius:10px;background:var(--field);color:var(--ink);font:inherit}
+.tk-check{width:22px;height:22px;accent-color:var(--gold)}
+.tk-roles{display:flex;flex-wrap:wrap;gap:6px 16px;max-height:180px;overflow:auto}
+.tk-actions,.tk-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;max-width:none}
+.tk-msg{max-width:none;padding:10px 16px;border:2px solid var(--edge);border-radius:12px;background:color-mix(in srgb,#2F9E5B 25%,var(--surface));font-weight:700}
+.tk-msg.error{background:var(--alert)}
+.ad-audit li.tk-ticket{display:block;overflow-wrap:anywhere}
+.tk-ticket p{margin:2px 0;max-width:none}
+.tk-ticket summary{cursor:pointer;font-weight:700}
+.tk-ticket pre{max-height:320px;overflow:auto;padding:10px 12px;border-radius:10px;background:var(--field);font-size:.8rem;white-space:pre-wrap}
+.tk-edit{display:grid;gap:8px;margin:8px 0}
+.tk-edit label{display:grid;gap:2px;font-weight:700}

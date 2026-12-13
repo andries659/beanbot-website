@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import AdminNav from "../../../../components/AdminNav";
 import AdminPanel from "../../../../components/AdminPanel";
 import GuildTabs from "../../../../components/GuildTabs";
 import { getSession } from "../../../../lib/session";
@@ -55,6 +56,7 @@ export default async function AdminPage({ params }) {
     <main className="wrap db-page">
       <Link className="db-back" href="/dashboard">← All servers</Link>
       <GuildTabs guildId={guildId} active="admin" isAdmin />
+      <AdminNav guildId={guildId} active="settings" />
       <AdminPanel guildId={guildId} initial={{ ...data, ts: Date.now() }} />
     </main>
   );

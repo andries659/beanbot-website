@@ -40,6 +40,8 @@ from datetime import datetime, timezone
 
 from aiohttp import web
 
+from tickets_api import TicketRoutes
+
 # ---------------------------------------------------------------------------------------------------
 # Things you may want to edit to match your bot
 # ---------------------------------------------------------------------------------------------------
@@ -399,6 +401,7 @@ class DashboardAPI:
             web.get(r"/v1/guilds/{gid:\d+}/settings/{uid:\d+}", self._settings_get),
             web.patch(r"/v1/guilds/{gid:\d+}/settings/{uid:\d+}", self._settings_patch),
         ])
+        app.add_routes(TicketRoutes(self).routes())
         self._runner = web.AppRunner(app)
         await self._runner.setup()
         await web.TCPSite(self._runner, self.host, self.port).start()

@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Tickets on the dashboard",
+    "changes": [
+      { "tag": "Added", "text": "Admins can now manage ticket settings, read transcripts, check staff reputation and edit or remove reviews from the Admin tab." }
+    ]
+  },
+  {
     "date": "2026-12-12",
     "title": "Website redesign",
     "changes": [

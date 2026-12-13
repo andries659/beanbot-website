@@ -4,7 +4,7 @@
 It needs nothing new installed (aiohttp comes with discord.py) and never changes your data.
 
 ## 1. Put the file in your bot
-Copy `dashboard_api.py` next to your bot's main file on Wispbyte.
+Copy `dashboard_api.py` and `tickets_api.py` next to your bot's main file on Wispbyte.
 
 ## 2. Pick a secret
 Make a long random key (24+ characters), for example by running this once on your computer:
