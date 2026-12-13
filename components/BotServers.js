@@ -19,7 +19,7 @@ export default function BotServers({ servers }) {
       <input className="sv-search" type="search" aria-label="Search servers" placeholder="Search by server, owner or ID" value={query} onChange={(e) => setQuery(e.target.value)} />
       <div className="tk-filters">
         {["All", "High", "Medium", "Low"].map((r) => (
-          <button type="button" key={r} className={`ad-btn${risk === r ? "" : " ghost"}`} aria-pressed={risk === r} onClick={() => setRisk(r)}>
+          <button type="button" key={r} className={`panel-btn${risk === r ? "" : " ghost"}`} aria-pressed={risk === r} onClick={() => setRisk(r)}>
             {r} ({r === "All" ? servers.length : servers.filter((s) => s.risk === r).length})
           </button>
         ))}
@@ -27,7 +27,7 @@ export default function BotServers({ servers }) {
       {shown.length === 0 ? (
         <p className="db-muted">No servers match.</p>
       ) : (
-        <ul className="ad-audit">
+        <ul className="panel-audit">
           {shown.map((s) => (
             <li key={s.id} className="tk-ticket">
               <p><strong>{s.name}</strong> {DOT[s.risk]} {s.risk} risk</p>

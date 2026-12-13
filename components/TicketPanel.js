@@ -60,9 +60,9 @@ export default function TicketPanel({ guildId, initial }) {
   const shown = tickets.filter((t) => (filter === "open" ? !t.closed : filter === "closed" ? t.closed : filter === "reviews" ? t.review || t.lastChange : true));
 
   const channelSelect = (key, type, label) => (
-    <div className="ad-row">
-      <div className="ad-row-text"><label htmlFor={key}>{label}</label></div>
-      <div className="ad-row-control">
+    <div className="panel-row">
+      <div className="panel-row-text"><label htmlFor={key}>{label}</label></div>
+      <div className="panel-row-control">
         <select id={key} value={cfg[key] ?? ""} onChange={(e) => set(key, e.target.value || null)}>
           <option value="">None</option>
           {cfg[key] && !channels.some((c) => c.id === cfg[key]) && <option value={cfg[key]}>Unknown channel</option>}
@@ -74,15 +74,15 @@ export default function TicketPanel({ guildId, initial }) {
 
   return (
     <>
-      <section className="ad-hero">
-        <div className="ad-hero-head">
+      <section className="panel-hero">
+        <div className="panel-hero-head">
           <div>
             <h1>Tickets</h1>
             <p>{data.config.locked ? "Locked. Nobody can open new tickets." : "Open. Members can DM the bot to start a ticket."}</p>
           </div>
           <LiveBadge status={status} />
         </div>
-        <ul className="ad-summary">
+        <ul className="panel-summary">
           <li><span>Open</span><strong>{counts.open}</strong></li>
           <li><span>Unclaimed</span><strong>{counts.unclaimed}</strong></li>
           <li><span>All tickets</span><strong>{counts.total}</strong></li>
@@ -92,24 +92,24 @@ export default function TicketPanel({ guildId, initial }) {
 
       {message && <p className={`tk-msg ${message.kind}`} role={message.kind === "error" ? "alert" : "status"}>{message.text}</p>}
 
-      <section className="ad-group">
+      <section className="panel-group">
         <h2>Ticket settings</h2>
-        <div className="ad-card">
-          <div className="ad-row">
-            <div className="ad-row-text"><label htmlFor="locked">Lock new tickets</label><p>Tickets that are already open keep working.</p></div>
-            <div className="ad-row-control"><input id="locked" type="checkbox" className="tk-check" checked={cfg.locked} onChange={(e) => set("locked", e.target.checked)} /></div>
+        <div className="panel-card">
+          <div className="panel-row">
+            <div className="panel-row-text"><label htmlFor="locked">Lock new tickets</label><p>Tickets that are already open keep working.</p></div>
+            <div className="panel-row-control"><input id="locked" type="checkbox" className="tk-check" checked={cfg.locked} onChange={(e) => set("locked", e.target.checked)} /></div>
           </div>
           {cfg.locked && (
-            <div className="ad-row">
-              <div className="ad-row-text"><label htmlFor="reason">Lock note</label><p>Shown to people who DM the bot.</p></div>
-              <div className="ad-row-control"><input id="reason" type="text" maxLength={500} value={cfg.lock_reason} onChange={(e) => set("lock_reason", e.target.value)} /></div>
+            <div className="panel-row">
+              <div className="panel-row-text"><label htmlFor="reason">Lock note</label><p>Shown to people who DM the bot.</p></div>
+              <div className="panel-row-control"><input id="reason" type="text" maxLength={500} value={cfg.lock_reason} onChange={(e) => set("lock_reason", e.target.value)} /></div>
             </div>
           )}
           {channelSelect("forum_channel_id", "forum", "Ticket forum")}
           {channelSelect("log_channel_id", "text", "Log channel")}
-          <div className="ad-row">
-            <div className="ad-row-text"><label>Ping roles</label><p>Pinged on new tickets and count as ticket staff. Up to 5.</p></div>
-            <div className="ad-row-control tk-roles">
+          <div className="panel-row">
+            <div className="panel-row-text"><label>Ping roles</label><p>Pinged on new tickets and count as ticket staff. Up to 5.</p></div>
+            <div className="panel-row-control tk-roles">
               {roles.map((r) => (
                 <label key={r.id}>
                   <input type="checkbox" checked={cfg.role_ids.includes(r.id)} disabled={!cfg.role_ids.includes(r.id) && cfg.role_ids.length >= 5}
@@ -122,17 +122,17 @@ export default function TicketPanel({ guildId, initial }) {
         </div>
         {Object.keys(draft).length > 0 && (
           <p className="tk-actions">
-            <button type="button" className="ad-btn" onClick={save} disabled={busy}>Save changes</button>
-            <button type="button" className="ad-btn ghost" onClick={discard} disabled={busy}>Discard</button>
+            <button type="button" className="panel-btn" onClick={save} disabled={busy}>Save changes</button>
+            <button type="button" className="panel-btn ghost" onClick={discard} disabled={busy}>Discard</button>
           </p>
         )}
       </section>
 
-      <section className="ad-group">
+      <section className="panel-group">
         <h2>Tickets and reviews</h2>
         <div className="tk-filters">
           {["open", "closed", "reviews", "all"].map((f) => (
-            <button type="button" key={f} className={`ad-btn${filter === f ? "" : " ghost"}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            <button type="button" key={f} className={`panel-btn${filter === f ? "" : " ghost"}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f[0].toUpperCase() + f.slice(1)}
             </button>
           ))}
@@ -140,18 +140,18 @@ export default function TicketPanel({ guildId, initial }) {
         {shown.length === 0 ? (
           <p className="db-muted">No tickets here.</p>
         ) : (
-          <ul className="ad-audit">
+          <ul className="panel-audit">
             {shown.map((t) => <Ticket key={t.id} t={t} api={api} send={send} busy={busy} />)}
           </ul>
         )}
       </section>
 
-      <section className="ad-group">
+      <section className="panel-group">
         <h2>Staff</h2>
         {staff.length === 0 ? (
           <p className="db-muted">Nobody has claimed a ticket yet.</p>
         ) : (
-          <ul className="ad-audit">
+          <ul className="panel-audit">
             {staff.map((s) => (
               <li key={s.id}>
                 <strong>{s.name}</strong>
@@ -199,7 +199,7 @@ function Ticket({ t, api, send, busy }) {
       {t.review && (
         <p>
           <b>{t.review.stars}/5</b> {t.review.comment || "No comment"}{" "}
-          {!edit && <button type="button" className="ad-link" onClick={() => setEdit({ stars: Number(t.review.stars), comment: t.review.comment, reason: "" })}>Edit or remove</button>}
+          {!edit && <button type="button" className="panel-link" onClick={() => setEdit({ stars: Number(t.review.stars), comment: t.review.comment, reason: "" })}>Edit or remove</button>}
         </p>
       )}
       {t.lastChange && <p className="db-muted">{t.lastChange.action === "remove" ? "Review removed" : "Review edited"} by {t.lastChange.by}: {t.lastChange.reason}</p>}
@@ -213,9 +213,9 @@ function Ticket({ t, api, send, busy }) {
           <label>Comment<textarea maxLength={500} value={edit.comment} onChange={(e) => setEdit({ ...edit, comment: e.target.value })} /></label>
           <label>Reason for the change (saved to the log)<input type="text" maxLength={300} value={edit.reason} onChange={(e) => setEdit({ ...edit, reason: e.target.value })} /></label>
           <p className="tk-actions">
-            <button type="button" className="ad-btn" disabled={busy || !edit.reason.trim()} onClick={() => submit("edit")}>Save review</button>
-            <button type="button" className="ad-btn ghost" disabled={busy || !edit.reason.trim()} onClick={() => submit("remove")}>{edit.confirm ? "Yes, remove it" : "Remove review"}</button>
-            <button type="button" className="ad-link" onClick={() => setEdit(null)}>Cancel</button>
+            <button type="button" className="panel-btn" disabled={busy || !edit.reason.trim()} onClick={() => submit("edit")}>Save review</button>
+            <button type="button" className="panel-btn ghost" disabled={busy || !edit.reason.trim()} onClick={() => submit("remove")}>{edit.confirm ? "Yes, remove it" : "Remove review"}</button>
+            <button type="button" className="panel-link" onClick={() => setEdit(null)}>Cancel</button>
           </p>
         </div>
       )}

@@ -45,3 +45,55 @@
   .ct-card{box-shadow:3px 3px 0 var(--edge)}
   .ct-tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
+
+/* ---------- hover + reveal animations (same feel as the other pages) ---------- */
+.ct-sales li,.ct-card,.ct-tiles li{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.ct-head img,.ct-price img,.ct-tiles img{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.ct-rar{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ct-facts div{transition:transform .2s ease}
+.ct-bar{transition:height .25s ease}
+.ct-bar span{transition:opacity .2s ease,filter .2s ease}
+.ct-legend li{transition:transform .2s ease}
+.ct-legend i{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+
+@media (hover:hover){
+  /* sale banners */
+  .ct-sales li:hover{transform:translateY(-3px) rotate(-1.5deg);background:color-mix(in srgb,var(--gold) 30%,var(--surface))}
+
+  /* item / crate cards */
+  .ct-card:hover{transform:translate(-2px,-4px) rotate(-.5deg);box-shadow:7px 8px 0 var(--edge)}
+  .ct-card:nth-child(even):hover{transform:translate(-2px,-4px) rotate(.5deg)}
+  .ct-card:hover .ct-head img{transform:rotate(10deg) scale(1.18)}
+  .ct-card:hover .ct-rar{transform:rotate(-3deg) scale(1.1)}
+  .ct-card:hover .ct-price img{transform:rotateY(360deg)}
+  .ct-facts div:hover{transform:translateX(3px)}
+  .ct-facts div:hover dd{color:var(--pod)}
+
+  /* rarer cards glow a little when you point at them */
+  .ct-card:has(.ct-rar.rare):hover{box-shadow:7px 8px 0 var(--edge),0 0 20px rgba(127,178,240,.45)}
+  .ct-card:has(.ct-rar.epic):hover{box-shadow:7px 8px 0 var(--edge),0 0 22px rgba(195,155,234,.55)}
+  .ct-card:has(.ct-rar.legendary):hover{box-shadow:7px 8px 0 var(--edge),0 0 26px rgba(224,165,38,.6)}
+
+  /* crate odds: the bar grows and the segment you point at stands out; legend rows nudge */
+  .ct-card:hover .ct-bar{height:20px}
+  .ct-bar:hover span{opacity:.55}
+  .ct-bar span:hover{opacity:1;filter:brightness(1.15) saturate(1.2)}
+  .ct-legend li:hover{transform:translateX(5px)}
+  .ct-legend li:hover i{transform:rotate(45deg) scale(1.35)}
+
+  /* collectible tiles */
+  .ct-tiles li:hover{transform:translateY(-6px) rotate(-2deg);background:color-mix(in srgb,var(--gold) 22%,var(--surface));box-shadow:0 6px 0 var(--edge)}
+  .ct-tiles li:nth-child(even):hover{transform:translateY(-6px) rotate(2deg)}
+  .ct-tiles li:hover img{animation:ct-hop .5s ease}
+}
+@keyframes ct-hop{40%{transform:translateY(-8px) scale(1.25) rotate(8deg)}}
+
+/* cards slide in as you scroll (only where the browser supports it) */
+@supports (animation-timeline:view()){
+  .ct-card,.ct-tiles li{animation:ct-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+@keyframes ct-rise{from{opacity:0;translate:0 28px}}
+
+@media(prefers-reduced-motion:reduce){
+  .ct-sales li,.ct-card,.ct-tiles li,.ct-head img,.ct-price img,.ct-tiles img,.ct-rar,.ct-facts div,.ct-bar,.ct-bar span,.ct-legend li,.ct-legend i{transition:none!important;animation:none!important}
+}
