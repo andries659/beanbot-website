@@ -1,4 +1,7 @@
 "use client";
+import {
+  CoffeeBean, Detective, GameController, LinkSimple, Lock, MagnifyingGlass, Rocket, ShoppingCart, Star, Ticket, Trophy, Wrench,
+} from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
@@ -9,6 +12,13 @@ const PLACEHOLDERS = [
   "how long is the steal cooldown?",
   "how do beans spawn?",
 ];
+
+// Topic emoji in content/faq.js -> Phosphor icon. An emoji not listed here shows as it is.
+const ICONS = { "🚀": Rocket, "🫘": CoffeeBean, "🛒": ShoppingCart, "🥷": Detective, "🏆": Trophy, "⭐": Star, "🎫": Ticket, "🛠️": Wrench, "🎮": GameController, "🔒": Lock };
+const icon = (e) => {
+  const Svg = ICONS[e];
+  return Svg ? <Svg weight="fill" size="1.1em" /> : e;
+};
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 const plain = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/`/g, "");
@@ -131,7 +141,7 @@ export default function FaqBrowser({ groups: data }) {
   return (
     <>
       <div className="fq-search">
-        <span className="fq-mag" aria-hidden="true">🔍</span>
+        <span className="fq-mag" aria-hidden="true"><MagnifyingGlass weight="fill" /></span>
         <input
           type="search"
           aria-label="Search the FAQ"
@@ -150,7 +160,7 @@ export default function FaqBrowser({ groups: data }) {
         {matched.map((g) => (
           <li key={g.id}>
             <button type="button" className="fq-chip" aria-pressed={cat === g.id} onClick={() => setCat(g.id)}>
-              <span aria-hidden="true">{g.emoji}</span> {g.title} <span>{g.items.length}</span>
+              <span aria-hidden="true" style={{ display: "inline-flex" }}>{icon(g.emoji)}</span> {g.title} <span>{g.items.length}</span>
             </button>
           </li>
         ))}
@@ -171,7 +181,7 @@ export default function FaqBrowser({ groups: data }) {
       {visible.map((g) => (
         <section key={g.id} className="fq-group" aria-labelledby={`g-${g.id}`}>
           <h2 id={`g-${g.id}`}>
-            <span className="fq-gic" aria-hidden="true">{g.emoji}</span> {g.title}
+            <span className="fq-gic" aria-hidden="true">{icon(g.emoji)}</span> {g.title}
           </h2>
           <div className="faq">
             {g.items.map((it) => (
@@ -195,7 +205,7 @@ export default function FaqBrowser({ groups: data }) {
                   </div>
                 </details>
                 <button type="button" className="fq-link" onClick={() => copyLink(it.id)} aria-label={`Copy link to “${it.q}”`}>
-                  {copied === it.id ? "Copied!" : "🔗"}
+                  {copied === it.id ? "Copied!" : <LinkSimple weight="fill" size="1.3em" />}
                 </button>
               </div>
             ))}

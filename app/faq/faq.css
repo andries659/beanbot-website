@@ -17,7 +17,7 @@ html:has(.fq-page){scroll-behavior:smooth}
 
 /* ---- search ---- */
 .fq-search{position:relative;margin:0 0 14px}
-.fq-mag{position:absolute;left:18px;top:50%;translate:0 -50%;font-size:1.1rem;pointer-events:none}
+.fq-mag{display:flex;position:absolute;left:18px;top:50%;translate:0 -50%;font-size:1.1rem;pointer-events:none}
 .fq-search input{width:100%;padding:14px 18px 14px 48px;border:2px solid var(--edge);border-radius:99px;background:var(--field);box-shadow:4px 4px 0 var(--edge);color:var(--ink);font:inherit;font-size:1.05rem;transition:box-shadow .2s ease,translate .2s ease}
 .fq-search input:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:2px 2px 0 var(--edge);translate:2px 2px}
 

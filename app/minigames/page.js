@@ -1,3 +1,7 @@
+import {
+  Fire, GameController, Hash, Lightbulb, Lock, LockOpen, Palette, Question, Snowflake, Square, Sword,
+  TextAa, Thermometer, ThermometerCold, ThermometerHot,
+} from "@phosphor-icons/react/ssr";
 import Emoji from "../../components/Emoji";
 import NewBadge from "../../components/NewBadge";
 import { minigamesIntro, minigames, duelRules, minigamesFaq } from "../../content/minigames";
@@ -10,6 +14,25 @@ const games = [...minigames, anagrams];
 
 // Top stripe / accent colour for each game card (cycles if you add more games).
 const ACCENTS = ["var(--gold)", "var(--pod)", "#C0392B"];
+
+// The content files keep their emoji; these are the Phosphor icons shown in their place.
+// Anything not listed here (including custom Discord emoji) shows as before.
+const ICONS = {
+  "🔢": [Hash], "🔐": [Lock], "🎨": [Palette], "🔤": [TextAa],
+  "🟩": [Square, "#2F9E5B"], "🟨": [Square, "#E0A526"], "⬛": [Square, "#2B2B2B"],
+  "🔥": [Fire, "#D9480F"], "♨️": [ThermometerHot, "#C0392B"], "🌡️": [Thermometer], "❄️": [ThermometerCold, "#2B7BBB"], "🧊": [Snowflake, "#2B7BBB"],
+};
+
+function Icon({ e }) {
+  const [Svg, color] = ICONS[e] ?? [];
+  return Svg ? <Svg weight="fill" size="1em" color={color} aria-hidden="true" style={{ verticalAlign: "-0.125em" }} /> : <Emoji text={e} />;
+}
+
+// "🔥 Burning hot" -> icon + text
+function Labelled({ text }) {
+  const [first, ...rest] = text.split(" ");
+  return ICONS[first] ? <><Icon e={first} /> {rest.join(" ")}</> : <Emoji text={text} />;
+}
 
 // Beans that drift up the hero. x = position, s = size, t = duration, d = delay, r = start rotation.
 const BEANS = [
@@ -46,7 +69,7 @@ export default function Minigames() {
           />
         ))}
         <h1>
-          <span className="mg-pad" aria-hidden="true">🎮</span> <Emoji text={minigamesIntro.title} />
+          <span className="mg-pad" aria-hidden="true"><GameController weight="fill" size="1em" /></span> <Emoji text={minigamesIntro.title} />
           <NewBadge />
         </h1>
         <p className="meta"><Emoji text={minigamesIntro.tagline} /></p>
@@ -64,7 +87,7 @@ export default function Minigames() {
             <li key={g.id}>
               <a className="mg-tile" href={`#${g.id}`} style={{ "--accent": ACCENTS[i % ACCENTS.length] }}>
                 <small>0{i + 1}</small>
-                <span className="ic"><Emoji text={g.emoji} /></span>
+                <span className="ic"><Icon e={g.emoji} /></span>
                 {g.name}
               </a>
             </li>
@@ -72,14 +95,14 @@ export default function Minigames() {
           <li>
             <a className="mg-tile" href="#duel-rules" style={{ "--accent": "var(--ink)" }}>
               <small>RULES</small>
-              <span className="ic">⚔️</span>
+              <span className="ic"><Sword weight="fill" /></span>
               Duel rules
             </a>
           </li>
           <li>
             <a className="mg-tile" href="#faq" style={{ "--accent": "var(--line)" }}>
               <small>HELP</small>
-              <span className="ic">❓</span>
+              <span className="ic"><Question weight="fill" /></span>
               FAQ
             </a>
           </li>
@@ -96,7 +119,7 @@ export default function Minigames() {
         >
           <span className="mg-no" aria-hidden="true">0{i + 1}</span>
           <div className="mg-head">
-            <span className="mg-emoji" aria-hidden="true"><Emoji text={g.emoji} /></span>
+            <span className="mg-emoji" aria-hidden="true"><Icon e={g.emoji} /></span>
             <div>
               <h2 id={`${g.id}-title`}>{g.name}</h2>
               <p><Emoji text={g.summary} /></p>
@@ -142,7 +165,7 @@ export default function Minigames() {
               <ul className="mg-fb">
                 {g.feedback.map((f, n) => (
                   <li key={f.icon} style={{ "--i": n }}>
-                    <span className="ic"><Emoji text={f.icon} /></span>
+                    <span className="ic"><Icon e={f.icon} /></span>
                     <span><Emoji text={f.text} /></span>
                   </li>
                 ))}
@@ -156,7 +179,7 @@ export default function Minigames() {
               <ol className="mg-meter">
                 {g.closeness.map((c, n) => (
                   <li key={c} style={{ "--i": n }}>
-                    <span className="pill"><Emoji text={c} /></span>
+                    <span className="pill"><Labelled text={c} /></span>
                   </li>
                 ))}
               </ol>
@@ -169,7 +192,11 @@ export default function Minigames() {
               <ul className="mg-hints">
                 {g.hints.map((h) => (
                   <li key={h.at} tabIndex={0}>
-                    <span className="mg-lock">Guess {h.at}</span>
+                    <span className="mg-lock">
+                      <Lock className="shut" weight="fill" aria-hidden="true" />
+                      <LockOpen className="open" weight="fill" aria-hidden="true" />
+                      Guess {h.at}
+                    </span>
                     <span className="mg-hint-text"><Emoji text={h.text} /></span>
                   </li>
                 ))}
@@ -177,12 +204,12 @@ export default function Minigames() {
             </>
           )}
 
-          {g.tip && <p className="mg-tip"><strong>Tip:</strong> <Emoji text={g.tip} /></p>}
+          {g.tip && <p className="mg-tip"><Lightbulb className="mg-bulb" weight="fill" aria-hidden="true" /><strong>Tip:</strong> <Emoji text={g.tip} /></p>}
         </section>
       ))}
 
       <section id="duel-rules" className="mg-duel">
-        <h2>⚔️ How duels work</h2>
+        <h2><Sword weight="fill" size="1em" aria-hidden="true" style={{ verticalAlign: "-0.125em" }} /> How duels work</h2>
         <p>These rules are the same for all the duel games.</p>
         <div className="mg-rules-grid">
           {duelRules.map((r) => (

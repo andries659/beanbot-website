@@ -31,7 +31,7 @@ export default function AccountMenu() {
   }
 
   return (
-    <Link className="acct acct-user" href="/dashboard" aria-current={path.startsWith("/dashboard") ? "page" : undefined}>
+    <Link className="acct acct-user" href="/dashboard" title={state.user.name} aria-label={`Dashboard for ${state.user.name}`} aria-current={path.startsWith("/dashboard") ? "page" : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={state.user.avatarUrl} alt="" width="26" height="26" />
       <span>{state.user.name}</span>

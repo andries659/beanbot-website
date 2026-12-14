@@ -1,0 +1,117 @@
+/* Site header: one tidy row on desktop, a slide-down menu on phones and tablets. */
+:root{--bar-h:64px}
+html{scroll-padding-top:calc(var(--bar-h) + 14px)}
+.ft-group,.tm-clause,.mg-card,.fq-item{scroll-margin-top:0!important}
+/* things that stick to the top of the page now sit just under the header (html prefix = wins regardless of CSS load order) */
+html .ft-tools{top:calc(var(--bar-h) + 10px)}
+html .tm-toc{top:calc(var(--bar-h) + 24px)}
+html .tm-progress{z-index:80}
+
+.site-header{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;gap:12px;width:100%;max-width:1120px;min-height:var(--bar-h);margin:0 auto;padding:0 24px}
+.brand{flex:none;position:relative;margin-right:6px}
+
+/* ---------- desktop ---------- */
+.site-nav{display:flex;flex:1;align-items:center;gap:2px;min-width:0;margin-left:14px}
+.site-nav a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.site-nav a:hover{background:rgba(var(--tint-rgb),.08);color:var(--ink)}
+.site-nav a:focus-visible,.brand:focus-visible,.burger:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nl-ic,.site-nav a.phone-only{display:none}
+.site-nav a.nav-mini{margin:0 6px;padding:2px 0;border-radius:0}
+.site-nav a.nav-mini:hover{background:none}
+.nm-wrap{position:relative;display:inline-block}
+
+/* status pill sits at the right end of the links */
+.site-nav .status-link{margin-left:auto;padding:5px 12px;border:2px solid var(--edge);background:var(--surface);font-size:.88rem}
+.site-nav .status-link:hover{background:rgba(var(--tint-rgb),.08)}
+.site-nav .status-link .dot{margin-right:0}
+
+.bar-actions{display:flex;flex:none;align-items:center;gap:10px}
+.burger{display:none}
+
+/* "you are here" marker: gold line with a bean on it */
+.brand[aria-current="page"]::after,
+.site-nav a.nl[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:4px;border-radius:4px;background:var(--gold);transform-origin:left;animation:nv-draw .45s cubic-bezier(.2,.8,.2,1) backwards}
+.brand[aria-current="page"]::after{left:0;right:0;bottom:-4px}
+.brand[aria-current="page"]::before,
+.site-nav a.nl[aria-current="page"]::before{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:12px;margin-left:-4.5px;border:1.5px solid var(--edge);border-radius:50%;background:var(--pod);rotate:25deg;animation:nv-bean .6s cubic-bezier(.34,1.56,.64,1) .15s backwards}
+.brand[aria-current="page"]::before{bottom:-8px}
+.site-nav .status-link[aria-current="page"]{background:var(--gold);color:var(--on-gold)}
+.site-nav .status-link[aria-current="page"]::before,.site-nav .status-link[aria-current="page"]::after{display:none}
+@keyframes nv-draw{from{transform:scaleX(0)}}
+@keyframes nv-bean{from{scale:0;rotate:-120deg}}
+
+/* the Minigames pill: pressed in and gold when you're on that page; the eyes have done their job */
+.nav-mini[aria-current="page"] .nm-pill{background:var(--gold);transform:translate(1px,1px);box-shadow:inset 0 3px 0 rgba(var(--tint-rgb),.22),1px 1px 0 var(--edge)}
+.nav-mini[aria-current="page"]:hover .nm-pill{transform:translate(1px,1px)}
+.nav-mini[aria-current="page"] .nm-eye{display:none}
+
+/* narrower desktops: show just your avatar */
+@media(max-width:1180px){
+  .acct-user span{display:none}
+  .acct-user{padding:0 3px}
+}
+
+/* ---------- phones and tablets ---------- */
+@media(max-width:999.98px){
+  :root{--bar-h:60px}
+  .bar{padding:0 16px;gap:10px}
+  .brand{margin-right:auto}
+
+  .burger{position:relative;display:inline-block;flex:none;width:40px;height:40px;padding:0;border:2px solid var(--edge);border-radius:50%;background:var(--surface);cursor:pointer;transition:background .2s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .burger:hover{background:var(--gold);transform:rotate(-8deg)}
+  .burger i{position:absolute;left:9px;right:9px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
+  .burger:hover i{background:var(--on-gold)}
+  .burger i:nth-child(1){top:11px}
+  .burger i:nth-child(2){top:17px}
+  .burger i:nth-child(3){top:23px}
+  .burger[aria-expanded="true"]{background:var(--gold)}
+  .burger[aria-expanded="true"] i{background:var(--on-gold)}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0;transform:scaleX(0)}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .site-nav{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:1fr;gap:6px;margin:0;padding:12px 16px 18px;border-bottom:2px solid var(--edge);background:var(--surface);box-shadow:0 18px 30px rgba(0,0,0,.2);max-height:calc(100dvh - var(--bar-h));overflow-y:auto;overscroll-behavior:contain;
+    visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+  .site-nav.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+
+  .site-nav a{min-height:48px;padding:8px 14px;border:2px solid transparent;border-radius:14px;font-size:1.05rem;font-weight:700;opacity:0;translate:0 -8px;transition:opacity .25s ease,translate .3s cubic-bezier(.2,.8,.2,1),background .2s ease,border-color .2s ease}
+  .site-nav.open a{opacity:1;translate:0 0;transition-delay:calc(var(--i, 6) * 40ms + 60ms),calc(var(--i, 6) * 40ms + 60ms),0s,0s}
+  .site-nav a:active{background:rgba(var(--tint-rgb),.12)}
+  .nl-ic,.site-nav a.phone-only{display:inline-flex}
+  .nl-ic{width:30px;height:30px;align-items:center;justify-content:center;border-radius:9px;background:rgba(var(--tint-rgb),.1);font-size:1.1rem}
+  .site-nav a.nav-mini{margin:0;padding:6px 14px}
+  .site-nav .nm-pill{padding:5px 20px;font-size:1.05rem}
+
+  /* current page: highlighted row with a bean at the end */
+  .site-nav a.nl[aria-current="page"]{border-color:var(--edge);background:color-mix(in srgb,var(--gold) 26%,var(--surface))}
+  .site-nav a.nl[aria-current="page"]::before{position:static;order:2;flex:none;margin:0 0 0 auto;bottom:auto;left:auto}
+  .site-nav a.nl[aria-current="page"]::after{display:none}
+
+  .site-nav .status-link{margin:4px 0 0;min-height:48px;border:2px solid var(--edge);border-radius:14px;gap:10px}
+  .site-nav .status-link .dot{margin-right:0;width:12px;height:12px}
+
+  /* dim the page behind the open menu */
+  body::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(5,10,7,.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  html.nav-open{overflow:hidden}
+  html.nav-open body::after{opacity:1;pointer-events:auto}
+}
+@media(min-width:560px) and (max-width:999.98px){
+  .site-nav{grid-template-columns:1fr 1fr}
+  .site-nav .status-link,.site-nav a.nav-mini{grid-column:1 / -1}
+}
+@media(max-width:520px){
+  .acct-user span{display:none}
+  .acct-user{padding:0 3px}
+  .acct-skel{width:36px}
+  .acct-login{padding:0 12px;font-size:.9rem}
+  .bar-actions{gap:8px}
+}
+@media(max-width:360px){
+  .brand{font-size:1.15rem}
+  .bar{padding:0 12px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-nav,.site-nav a,.burger,.burger i,body::after{transition:none!important}
+  .site-nav a{translate:0 0!important}
+}

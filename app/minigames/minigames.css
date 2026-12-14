@@ -78,16 +78,17 @@ html:has(.mg-page){scroll-behavior:smooth}
 .mg-hints li{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1.5px dashed var(--edge);border-radius:10px;cursor:help}
 .mg-hints li:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mg-lock{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:2px solid var(--edge);border-radius:99px;background:var(--gold);font-size:.85rem;font-weight:800;white-space:nowrap}
-.mg-lock::before{content:"🔒"}
+.mg-lock .open{display:none}
 .mg-hint-text{filter:blur(5px);user-select:none;transition:filter .35s ease}
 .mg-hints li:hover .mg-hint-text,.mg-hints li:focus .mg-hint-text{filter:none;user-select:auto}
 .mg-hints li:hover .mg-lock,.mg-hints li:focus .mg-lock{animation:mg-shake .4s ease}
-.mg-hints li:hover .mg-lock::before,.mg-hints li:focus .mg-lock::before{content:"🔓"}
+.mg-hints li:hover .mg-lock .shut,.mg-hints li:focus .mg-lock .shut{display:none}
+.mg-hints li:hover .mg-lock .open,.mg-hints li:focus .mg-lock .open{display:inline}
 @keyframes mg-shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-@media(hover:none){.mg-hint-text{filter:none}.mg-lock::before{content:"🔓"}}
+@media(hover:none){.mg-hint-text{filter:none}.mg-lock .shut{display:none}.mg-lock .open{display:inline}}
 
 .mg-tip{position:relative;max-width:none;margin:24px 0 0;padding:12px 16px 12px 46px;border:2px solid var(--edge);border-radius:10px;background:var(--gold);transform:rotate(-1deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.mg-tip::before{content:"💡";position:absolute;left:14px;top:10px;font-size:1.4rem;animation:mg-bulb 3s ease-in-out infinite}
+.mg-bulb{position:absolute;left:14px;top:10px;font-size:1.4rem;animation:mg-bulb 3s ease-in-out infinite}
 .mg-tip:hover{transform:rotate(0) scale(1.01)}
 @keyframes mg-bulb{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px #fff) brightness(1.25)}}
 
@@ -137,3 +138,6 @@ html:has(.mg-page){scroll-behavior:smooth}
 .mg-cmdrow dd{margin:0}
 .mg-cmdrow code{padding:2px 9px;border-radius:7px;background:var(--panel);color:var(--on-panel);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;overflow-wrap:anywhere}
 @media(max-width:600px){.mg-cmdrow{grid-template-columns:1fr}}
+
+/* the lightbulb sits on the gold tip box, which stays light in dark mode */
+.mg-tip .mg-bulb{color:var(--on-gold)}

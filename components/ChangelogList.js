@@ -1,7 +1,26 @@
 "use client";
+import { ArrowsClockwise, Check, CoffeeBean, Globe, Plus } from "@phosphor-icons/react";
 import { useEffect, useMemo, useState } from "react";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+const TAB_ICONS = { bot: CoffeeBean, website: Globe };
+const TAG_ICONS = { added: Plus, changed: ArrowsClockwise, fixed: Check };
+
+function Tag({ name }) {
+  const Svg = TAG_ICONS[name.toLowerCase()];
+  return (
+    <span className={`tag ${name.toLowerCase()}`}>
+      {Svg && <Svg weight="bold" aria-hidden="true" style={{ marginRight: 4, verticalAlign: "-0.125em" }} />}
+      {name}
+    </span>
+  );
+}
+
+function TabIcon({ set }) {
+  const Svg = TAB_ICONS[set.id];
+  return Svg ? <Svg weight="fill" size="1.2em" /> : set.emoji;
+}
 
 function pretty(date) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
@@ -65,7 +84,9 @@ export default function ChangelogList({ sets }) {
             className="cl-tab"
             onClick={() => pick(s.id)}
           >
-            <span className="cl-tab-ic" aria-hidden="true">{s.emoji}</span>
+            <span className="cl-tab-ic" aria-hidden="true" style={{ display: "inline-flex" }}>
+              <TabIcon set={s} />
+            </span>
             <span className="cl-tab-name">{s.label}</span>
             <small>{s.entries.length} {s.entries.length === 1 ? "update" : "updates"}</small>
           </button>
@@ -106,7 +127,7 @@ export default function ChangelogList({ sets }) {
                   <ul className="changes cl-changes">
                     {e.changes.map((c) => (
                       <li key={c.text}>
-                        <span className={`tag ${c.tag.toLowerCase()}`}>{c.tag}</span> {c.text}
+                        <Tag name={c.tag} /> {c.text}
                       </li>
                     ))}
                   </ul>

@@ -35,7 +35,6 @@
 .ft-cmd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ft-cmd.done{background:var(--gold);color:var(--on-gold)}
 .ft-admin{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1.5px solid var(--edge);border-radius:99px;background:var(--gold);font-size:.75rem;font-weight:700}
-.ft-admin::before{content:"🛡️"}
 
 .ft-empty{display:grid;justify-items:center;gap:4px;margin:48px 0;text-align:center}
 .ft-empty .bn{font-size:3rem;--b:var(--line);rotate:25deg;animation:ft-sad 2s ease-in-out infinite}

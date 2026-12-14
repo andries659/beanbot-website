@@ -33,10 +33,6 @@
 .cl-latest{padding:1px 10px;border:2px solid var(--edge);border-radius:99px;background:var(--gold);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .cl-card h2{margin:8px 0 4px;font-size:1.4rem}
 .cl-changes li{padding:7px 0}
-.cl-changes .tag::before{margin-right:4px}
-.cl-changes .tag.added::before{content:"+"}
-.cl-changes .tag.changed::before{content:"↻"}
-.cl-changes .tag.fixed::before{content:"✓"}
 
 @media(max-width:600px){.cl-line{padding-left:38px}.cl-node{left:-38px;width:28px;height:28px;font-size:17px}.cl-line::before,.cl-line::after{left:12px}.cl-card::before{display:none}}
 @media(prefers-reduced-motion:reduce){

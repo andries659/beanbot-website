@@ -1,4 +1,5 @@
 "use client";
+import { Shield } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import Emoji from "./Emoji";
 import NewBadge from "./NewBadge";
@@ -97,7 +98,7 @@ export default function FeatureBrowser({ groups: data }) {
                   ) : (
                     <span className="ft-name"><Emoji text={i.name} /></span>
                   )}
-                  {i.admin && <span className="ft-admin">Admin</span>}
+                  {i.admin && <span className="ft-admin"><Shield weight="fill" aria-hidden="true" />Admin</span>}
                   {i.new && <NewBadge />}
                 </dt>
                 <dd><Emoji text={i.text} /></dd>
