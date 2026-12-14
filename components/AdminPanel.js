@@ -21,13 +21,13 @@ function NumberControl({ spec, value, onChange, id, invalid }) {
   const slider = pct || spec.kind === "float" || (spec.max !== undefined && spec.max - (spec.min ?? 0) <= 100);
   const numeric = Number(shown);
   return (
-    <div className="ad-number">
+    <div className="panel-number">
       {slider && (
         <input type="range" aria-label={`${spec.label} slider`} min={lo} max={hi} step={step} value={Number.isFinite(numeric) && shown !== "" ? numeric : lo} onChange={(e) => set(e.target.value)} />
       )}
-      <span className="ad-input-wrap">
+      <span className="panel-input-wrap">
         <input id={id} type="number" inputMode="decimal" min={lo} max={hi} step={step} value={shown} aria-invalid={invalid || undefined} onChange={(e) => set(e.target.value)} />
-        {(pct || spec.unit) && <span className="ad-unit">{pct ? "%" : spec.unit}</span>}
+        {(pct || spec.unit) && <span className="panel-unit">{pct ? "%" : spec.unit}</span>}
       </span>
     </div>
   );
@@ -68,9 +68,9 @@ function ChannelsControl({ spec, value, onChange, channels, id }) {
   const chosen = (value ?? []).map(String);
   const free = list.filter((c) => !chosen.includes(c.id));
   return (
-    <div className="ad-multi">
-      <ul className="ad-chips">
-        {chosen.length === 0 && <li className="ad-none">None selected</li>}
+    <div className="panel-multi">
+      <ul className="panel-chips">
+        {chosen.length === 0 && <li className="panel-none">None selected</li>}
         {chosen.map((cid) => {
           const c = channels.find((x) => x.id === cid);
           return (
@@ -114,21 +114,21 @@ function SettingRow({ spec, ctx, serverEntry, draft, conflict, error, onChange, 
   const id = `set-${spec.key}`;
   const atDefault = same(spec, value, serverEntry.default);
   return (
-    <div className={`ad-row${dirty ? " dirty" : ""}${conflict !== undefined ? " conflict" : ""}${error ? " bad" : ""}`}>
-      <div className="ad-row-text">
+    <div className={`panel-row${dirty ? " dirty" : ""}${conflict !== undefined ? " conflict" : ""}${error ? " bad" : ""}`}>
+      <div className="panel-row-text">
         <label htmlFor={id}>{spec.label}</label>
         {spec.help && <p>{spec.help}</p>}
-        <p className="ad-meta">
+        <p className="panel-meta">
           Default: {formatValue(spec, serverEntry.default, ctx)}
-          {!atDefault && <button type="button" className="ad-link" onClick={onReset}>Reset</button>}
-          {dirty && <span className="ad-tag">Edited</span>}
+          {!atDefault && <button type="button" className="panel-link" onClick={onReset}>Reset</button>}
+          {dirty && <span className="panel-tag">Edited</span>}
         </p>
       </div>
-      <div className="ad-row-control">
+      <div className="panel-row-control">
         <Control spec={spec} ctx={ctx} id={id} value={value} onChange={onChange} invalid={Boolean(error)} />
-        {error && <p className="ad-error" role="alert">{error}</p>}
+        {error && <p className="panel-error" role="alert">{error}</p>}
         {conflict !== undefined && !error && (
-          <p className="ad-warn" role="status">Changed elsewhere to <strong>{formatValue(spec, conflict, ctx)}</strong>. Saving will overwrite it.</p>
+          <p className="panel-warn" role="status">Changed elsewhere to <strong>{formatValue(spec, conflict, ctx)}</strong>. Saving will overwrite it.</p>
         )}
       </div>
     </div>
@@ -280,8 +280,8 @@ export default function AdminPanel({ guildId, initial }) {
 
   return (
     <>
-      <section className="ad-hero">
-        <div className="ad-hero-head">
+      <section className="panel-hero">
+        <div className="panel-hero-head">
           {initial.guild.iconUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="db-icon" src={initial.guild.iconUrl} alt="" width="56" height="56" />
@@ -294,7 +294,7 @@ export default function AdminPanel({ guildId, initial }) {
           </div>
           <LiveBadge status={status} />
         </div>
-        <ul className="ad-summary">
+        <ul className="panel-summary">
           <li><span>Members tracked</span><strong><LiveNumber value={summary.members} animateFirst={false} /></strong></li>
           <li><span>Beans in circulation</span><strong>🫘 <LiveNumber value={summary.beansInCirculation} /></strong></li>
           <li><span>Season players</span><strong><LiveNumber value={summary.seasonPlayers} animateFirst={false} /></strong></li>
@@ -303,15 +303,15 @@ export default function AdminPanel({ guildId, initial }) {
       </section>
 
       {conflictCount > 0 && (
-        <p className="db-alert ad-conflict" role="status">
+        <p className="db-alert panel-conflict" role="status">
           {conflictCount === 1 ? "A setting you're editing was changed somewhere else." : `${conflictCount} settings you're editing were changed somewhere else.`} They're marked below.
         </p>
       )}
 
       {groups.map((group) => (
-        <section className="ad-group" key={group} aria-labelledby={`g-${group}`}>
+        <section className="panel-group" key={group} aria-labelledby={`g-${group}`}>
           <h2 id={`g-${group}`}>{group}</h2>
-          <div className="ad-card">
+          <div className="panel-card">
             {schema.filter((s) => s.group === group).map((spec) => (
               <SettingRow
                 key={spec.key}
@@ -330,9 +330,9 @@ export default function AdminPanel({ guildId, initial }) {
       ))}
 
       {shop && (
-        <section className="ad-group">
+        <section className="panel-group">
           <h2>Shop stock <small>{shop.date}</small></h2>
-          <ul className="ad-stock">
+          <ul className="panel-stock">
             {shop.stock.map((it) => (
               <li key={it.id} className={it.stock === 0 ? "out" : undefined}>
                 <span aria-hidden="true"><Emoji text={it.emoji || "🎁"} /></span>
@@ -345,9 +345,9 @@ export default function AdminPanel({ guildId, initial }) {
       )}
 
       {history?.some((h) => h.top.length) && (
-        <section className="ad-group">
+        <section className="panel-group">
           <h2>Past seasons</h2>
-          <div className="ad-seasons">
+          <div className="panel-seasons">
             {history.filter((h) => h.top.length).map((h) => (
               <details key={h.id} open={h === history.find((x) => x.top.length)}>
                 <summary>{h.id}</summary>
@@ -368,12 +368,12 @@ export default function AdminPanel({ guildId, initial }) {
         </section>
       )}
 
-      <section className="ad-group">
+      <section className="panel-group">
         <h2>Recent changes from the website</h2>
         {audit.length === 0 ? (
           <p className="db-muted">Nothing yet. Changes saved here are listed with who made them.</p>
         ) : (
-          <ul className="ad-audit">
+          <ul className="panel-audit">
             {audit.map((a, i) => (
               <li key={`${a.ts}-${a.key}-${i}`}>
                 <strong>{a.name}</strong> changed <b>{a.label}</b>: {a.text}
@@ -384,14 +384,14 @@ export default function AdminPanel({ guildId, initial }) {
         )}
       </section>
 
-      <div className={`ad-savebar${dirty ? " show" : ""}`} role="region" aria-label="Unsaved changes" aria-hidden={!dirty}>
-        <span>{dirtyKeys.length} unsaved<span className="ad-sb-long"> {dirtyKeys.length === 1 ? "change" : "changes"}</span></span>
-        <button type="button" className="ad-btn ghost" onClick={discard} disabled={saving || !dirty} tabIndex={dirty ? 0 : -1}>Discard</button>
-        <button type="button" className="ad-btn" onClick={save} disabled={saving || !dirty} tabIndex={dirty ? 0 : -1}>{saving ? "Saving…" : "Save changes"}</button>
+      <div className={`panel-savebar${dirty ? " show" : ""}`} role="region" aria-label="Unsaved changes" aria-hidden={!dirty}>
+        <span>{dirtyKeys.length} unsaved<span className="panel-sb-long"> {dirtyKeys.length === 1 ? "change" : "changes"}</span></span>
+        <button type="button" className="panel-btn ghost" onClick={discard} disabled={saving || !dirty} tabIndex={dirty ? 0 : -1}>Discard</button>
+        <button type="button" className="panel-btn" onClick={save} disabled={saving || !dirty} tabIndex={dirty ? 0 : -1}>{saving ? "Saving…" : "Save changes"}</button>
       </div>
 
       {toast && (
-        <p className={`ad-toast ${toast.kind}`} role={toast.kind === "error" ? "alert" : "status"}>{toast.text}</p>
+        <p className={`panel-toast ${toast.kind}`} role={toast.kind === "error" ? "alert" : "status"}>{toast.text}</p>
       )}
     </>
   );
