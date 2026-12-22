@@ -107,3 +107,5 @@
 .panel-nav{display:flex;gap:8px;margin:0 0 14px}
 .panel-nav a{padding:5px 16px;border:2px solid var(--edge);border-radius:99px;color:var(--ink);font-weight:800;text-decoration:none}
 .panel-nav a[aria-current]{background:var(--gold);color:var(--on-gold)}
+.panel-text{display:block;box-sizing:border-box;width:100%;min-height:2.6rem;resize:vertical;padding:8px 12px;border:2px solid var(--edge);border-radius:10px;background:var(--field);color:var(--ink);font:inherit;font-size:max(16px,1em);line-height:1.4}
+.panel-text:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

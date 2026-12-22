@@ -3,6 +3,7 @@ import { useState } from "react";
 import { LiveBadge } from "./LiveNumber";
 import { usePolling } from "./usePolling";
 import Expander from "./Expander";
+import TextBox from "./TextBox";
 
 const STARS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
 const date = (iso) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "");
@@ -103,7 +104,7 @@ export default function TicketPanel({ guildId, initial }) {
           {cfg.locked && (
             <div className="panel-row">
               <div className="panel-row-text"><label htmlFor="reason">Lock note</label><p>Shown to people who DM the bot.</p></div>
-              <div className="panel-row-control"><input id="reason" type="text" maxLength={500} value={cfg.lock_reason} onChange={(e) => set("lock_reason", e.target.value)} /></div>
+              <div className="panel-row-control"><TextBox id="reason" singleLine maxLength={500} value={cfg.lock_reason} onChange={(v) => set("lock_reason", v)} /></div>
             </div>
           )}
           {channelSelect("forum_channel_id", "forum", "Ticket forum")}
@@ -211,8 +212,8 @@ function Ticket({ t, api, send, busy }) {
               {STARS.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </label>
-          <label>Comment<textarea maxLength={500} value={edit.comment} onChange={(e) => setEdit({ ...edit, comment: e.target.value })} /></label>
-          <label>Reason for the change (saved to the log)<input type="text" maxLength={300} value={edit.reason} onChange={(e) => setEdit({ ...edit, reason: e.target.value })} /></label>
+          <label>Comment<TextBox maxLength={500} value={edit.comment} onChange={(v) => setEdit({ ...edit, comment: v })} /></label>
+          <label>Reason for the change (saved to the log)<TextBox singleLine maxLength={300} value={edit.reason} onChange={(v) => setEdit({ ...edit, reason: v })} /></label>
           <p className="tk-actions">
             <button type="button" className="panel-btn" disabled={busy || !edit.reason.trim()} onClick={() => submit("edit")}>Save review</button>
             <button type="button" className="panel-btn ghost" disabled={busy || !edit.reason.trim()} onClick={() => submit("remove")}>{edit.confirm ? "Yes, remove it" : "Remove review"}</button>

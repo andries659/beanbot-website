@@ -816,6 +816,16 @@ class DashboardAPI:
                     await result
         return web.json_response({"applied": applied, "values": self._values(guild, g), "audit": self._audit(g), "summary": self._summary(g)})
 
+    def log_change(self, guild, uid: str, key: str, label: str, text: str):
+        """Add a line to "Recent changes from the website" and save it."""
+        g = self._data().setdefault("guilds", {}).setdefault(str(guild.id), {"users": {}})
+        actor = guild.get_member(int(uid))
+        log = g.setdefault("dashboard_audit", [])
+        log.append({"ts": int(time.time()), "uid": uid, "key": key, "label": label, "text": text,
+                    "name": str(actor.display_name)[:64] if actor else f"User …{uid[-4:]}"})
+        del log[:-AUDIT_LIMIT]
+        self._save()
+
     def _save(self):
         if callable(self.save_data):
             self.save_data()

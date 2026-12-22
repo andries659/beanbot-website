@@ -48,6 +48,17 @@ class TicketRoutes:
     def _name(self, guild, uid):
         return self.api._who(guild, str(uid))[0] if uid else None
 
+    def _describe(self, guild, key, v) -> str:
+        if key == "locked":
+            return "locked" if v else "unlocked"
+        if key == "lock_reason":
+            return f"“{v[:80]}{'…' if len(v) > 80 else ''}”" if v else "none"
+        if key == "role_ids":
+            names = [f"@{r.name}" if (r := guild.get_role(i)) else "unknown role" for i in v]
+            return ", ".join(names) or "none"
+        channel = guild.get_channel(v) if v else None
+        return f"#{channel.name}" if channel else ("unknown channel" if v else "none")
+
     def _config(self, cog, guild):
         cfg = cog.get_cfg(guild.id)
         return {
@@ -181,8 +192,17 @@ class TicketRoutes:
         was_locked = cfg["locked"]
         if staged.get("locked") is False:
             staged["lock_reason"] = ""
+        old = {k: cfg[k] for k in staged}
+        old.update({k: list(v) for k, v in old.items() if isinstance(v, list)})
         cfg.update(staged)
         cog.save()
+
+        labels = {"locked": "Ticket system", "lock_reason": "Ticket lock note", "forum_channel_id": "Ticket forum",
+                  "log_channel_id": "Ticket log channel", "role_ids": "Ticket ping roles"}
+        for key, new in staged.items():
+            if old[key] != new:
+                self.api.log_change(guild, request.match_info["uid"], f"ticket_{key}", labels[key],
+                                    f"{self._describe(guild, key, old[key])} → {self._describe(guild, key, new)}")
 
         if cfg["locked"] != was_locked:
             if not cfg["locked"]:
@@ -230,5 +250,9 @@ class TicketRoutes:
             old = ticket["rating"]
             if float(old["stars"]) == stars and old.get("comment", "") == comment:
                 return _err(422, "Nothing was changed.")
+        old_stars = ticket["rating"]["stars"]
         await cog.change_review(ticket, editor, action, reason, stars, comment)
+        number = ticket.get("number", ticket["id"])
+        done = "removed" if action == "remove" else f"edited ({float(old_stars):g}★ → {stars:g}★)"
+        self.api.log_change(guild, str(uid), "ticket_review", "Ticket review", f"#{number} {done}: {reason}")
         return web.json_response(self._payload(cog, guild))
