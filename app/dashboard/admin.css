@@ -55,10 +55,11 @@
 .panel-stock li>span{grid-row:span 2;font-size:1.5rem}
 .panel-stock em{font-style:normal;font-size:.85rem;color:var(--muted)}
 .panel-stock li.out em{color:#E2574A;font-weight:700}
-.panel-seasons{display:grid;gap:8px}
-.panel-seasons details{border:2px solid var(--edge);border-radius:12px;background:var(--surface)}
-.panel-seasons summary{padding:10px 16px;font-weight:800;cursor:pointer}
-.panel-seasons ol{margin:0;padding:0 16px 10px;list-style:none}
+/* The dropdown look and animation come from the shared .faq styles (same as the FAQ page). */
+.panel-seasons{border-bottom:1px solid var(--line)}
+.panel-seasons ol{margin:0;padding:0 0 16px 26px;list-style:none}
+@supports not selector(::details-content){.panel-seasons details[open] ol{animation:faq-in .35s ease both}}
+@media(prefers-reduced-motion:reduce){.panel-seasons details[open] ol{animation:none}}
 .panel-seasons li{display:grid;grid-template-columns:2.2rem 28px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .panel-seasons img{border-radius:50%}
 .panel-seasons em{font-style:normal;color:var(--muted);font-size:.9rem}

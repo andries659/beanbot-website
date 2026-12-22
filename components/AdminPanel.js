@@ -377,9 +377,9 @@ export default function AdminPanel({ guildId, initial }) {
       {history?.some((h) => h.top.length) && (
         <section className="panel-group">
           <h2>Past seasons</h2>
-          <div className="panel-seasons">
+          <div className="faq panel-seasons">
             {history.filter((h) => h.top.length).map((h) => (
-              <details key={h.id} open={h === history.find((x) => x.top.length)}>
+              <details key={h.id}>
                 <summary>{h.id}</summary>
                 <ol>
                   {h.top.map((t, i) => (
