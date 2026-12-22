@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "../content/site";
 import { BrandLink } from "../components/NavLinks";
 import SiteNav from "../components/SiteNav";
+import Eggs from "../components/Eggs";
 import "./globals.css";
 import "./nav-minigames.css";
 import "./account.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
             <Link href="/terms">Terms</Link> · <Link href="/status">Status</Link> · <a href={site.supportUrl}>Support server</a> · <a href={site.githubUrl}>GitHub</a>
           </span>
         </footer>
+        <Eggs />
       </body>
     </html>
   );

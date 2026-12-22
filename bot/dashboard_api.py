@@ -40,6 +40,7 @@ from datetime import datetime, timezone
 
 from aiohttp import web
 
+from eggs_api import EggRoutes
 from servers_api import ServerRoutes
 from tickets_api import TicketRoutes
 
@@ -404,6 +405,7 @@ class DashboardAPI:
         ])
         app.add_routes(TicketRoutes(self).routes())
         app.add_routes(ServerRoutes(self).routes())
+        app.add_routes(EggRoutes(self).routes())
         self._runner = web.AppRunner(app)
         await self._runner.setup()
         await web.TCPSite(self._runner, self.host, self.port).start()
