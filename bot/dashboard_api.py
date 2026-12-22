@@ -185,11 +185,35 @@ SETTINGS_SCHEMA = [
     {"key": "season_role", "label": "Season ping role", "group": "Announcements", "kind": "role",
      "help": "Role pinged when a new season starts. Leave empty for no ping."},
 ]
+# --- Role pings (stored by the LFGPings cog, only shown when lfg_pings.py is loaded)
+SETTINGS_SCHEMA += [
+    {"key": "lfg_channel", "label": "Ping channel", "group": "Role pings", "kind": "channel", "channelTypes": CH_TEXT,
+     "help": "Where /clientmod, /modded, /vanilla and /advertise pings are sent."},
+    {"key": "lfg_tags_communication", "label": "Communication tags", "group": "Role pings", "kind": "tags",
+     "help": "Forum tags that count as a Communication Tag."},
+    {"key": "lfg_tags_mod", "label": "Mod tags", "group": "Role pings", "kind": "tags",
+     "help": "Forum tags that count as a Mod Tag."},
+]
+for _cmd in ("clientmod", "modded", "vanilla", "advertise"):
+    _group = f"/{_cmd} pings"
+    SETTINGS_SCHEMA += [
+        {"key": f"lfg_{_cmd}_ping", "label": f"/{_cmd} roles to ping", "group": _group, "kind": "roles",
+         "help": "Roles mentioned by this command."},
+        {"key": f"lfg_{_cmd}_required", "label": f"/{_cmd} required roles", "group": _group, "kind": "roles",
+         "help": "Members need one of these. With none set, nobody can use the command."},
+        {"key": f"lfg_{_cmd}_cooldown", "label": f"/{_cmd} cooldown", "group": _group, "kind": "int",
+         "min": 0, "max": 1440, "step": 1, "unit": "minutes", "help": "Per member. 0 turns it off."},
+        {"key": f"lfg_{_cmd}_delete", "label": f"/{_cmd} delete after", "group": _group, "kind": "float",
+         "min": 0.25, "max": 168, "step": 0.25, "unit": "hours", "help": "When the ping message is removed."},
+    ]
 SPECS = {s["key"]: s for s in SETTINGS_SCHEMA}
+LIST_KINDS = ("channels", "roles", "tags")
 
 # Used when the bot has no bot.config default for a setting.
 FALLBACK_DEFAULTS = {
     "bean_chance": 0.10, "bean_timeout": 60, "xp_message_min": 5, "xp_message_max": 15, "xp_message_cooldown": 60,
+    **{f"lfg_{c}_cooldown": 60 for c in ("clientmod", "modded", "vanilla", "advertise")},
+    **{f"lfg_{c}_delete": 6 for c in ("clientmod", "modded", "vanilla", "advertise")},
     "xp_vc_per_minute": 45, "xp_vc_min_members": 1, "xp_multiplier": 1.0, "lobby_warn_minutes": 60, "lobby_close_delay_minutes": 5,
 }
 
@@ -284,6 +308,24 @@ def validate_value(spec, raw, guild, current):
         if role is None or role.is_default():
             raise ValueError("That role doesn't exist in this server.")
         return rid
+    if kind in ("roles", "tags"):
+        if not isinstance(raw, list) or len(raw) > 50:
+            raise ValueError("Must be a list (50 at most).")
+        existing = {int(x) for x in (current or [])}
+        tags = {t.id for f in guild.forums for t in f.available_tags} if kind == "tags" else set()
+        out = []
+        for x in raw:
+            i = _id(x)
+            if kind == "roles":
+                role = guild.get_role(i)
+                ok = role is not None and not role.is_default()
+            else:
+                ok = i in tags
+            if not ok and i not in existing:
+                raise ValueError(f"That {kind[:-1]} doesn't exist in this server.")
+            if i not in out:
+                out.append(i)
+        return out
     raise ValueError("Unsupported setting.")
 
 
@@ -292,7 +334,7 @@ def to_json(spec, v):
     kind = spec["kind"]
     if kind in ("channel", "role"):
         return None if v in (None, "") else str(v)
-    if kind == "channels":
+    if kind in LIST_KINDS:
         return [str(x) for x in (v or [])]
     return v
 
@@ -302,7 +344,7 @@ def norm(spec, v):
     kind = spec["kind"]
     if kind in ("channel", "role"):
         return None if v in (None, "") else str(v)
-    if kind == "channels":
+    if kind in LIST_KINDS:
         return sorted(str(x) for x in (v or []))
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return round(float(v), 6)
@@ -315,7 +357,7 @@ def norm_input(spec, raw):
     try:
         if kind in ("channel", "role"):
             return None if raw in (None, "") else str(raw)
-        if kind == "channels":
+        if kind in LIST_KINDS:
             return sorted(str(x) for x in raw)
         return round(float(raw), 6)
     except (TypeError, ValueError):
@@ -343,6 +385,12 @@ def describe(spec, v, guild) -> str:
     if kind == "role":
         role = guild.get_role(int(v)) if v not in (None, "") else None
         return f"@{role.name}" if role else ("none" if v in (None, "") else "unknown role")
+    if kind in ("roles", "tags"):
+        if kind == "roles":
+            found = {r.id: f"@{r.name}" for r in guild.roles}
+        else:
+            found = {t.id: t.name for f in guild.forums for t in f.available_tags}
+        return ", ".join(found.get(int(i), "unknown") for i in v or []) or "none"
     return str(v)
 
 
@@ -596,7 +644,7 @@ class DashboardAPI:
 
     def _default(self, spec):
         cfg = getattr(self.bot, "config", None) or {}
-        if spec["kind"] == "channels":
+        if spec["kind"] in LIST_KINDS:
             return []
         if spec["kind"] in ("channel", "role"):
             return None
@@ -605,10 +653,23 @@ class DashboardAPI:
     def _current(self, spec, settings):
         return settings[spec["key"]] if spec["key"] in settings else self._default(spec)
 
-    def _values(self, g):
-        settings = g.get("settings") or {}
+    def _pings(self):
+        return self.bot.get_cog("LFGPings")
+
+    def _settings(self, guild, g):
+        """The bot's own settings plus the ping cog's."""
+        settings = dict(g.get("settings") or {})
+        if self._pings():
+            settings.update(self._pings().dashboard_values(guild.id))
+        return settings
+
+    def _schema(self):
+        return [s for s in SETTINGS_SCHEMA if self._pings() or not s["key"].startswith("lfg_")]
+
+    def _values(self, guild, g):
+        settings = self._settings(guild, g)
         out = {}
-        for spec in SETTINGS_SCHEMA:
+        for spec in self._schema():
             cur, dflt = self._current(spec, settings), self._default(spec)
             out[spec["key"]] = {
                 "value": to_json(spec, cur),
@@ -635,13 +696,14 @@ class DashboardAPI:
         guild, g, err = await self._admin_guard(request)
         if err:
             return err
-        return web.json_response({"values": self._values(g), "audit": self._audit(g), "summary": self._summary(g)})
+        return web.json_response({"values": self._values(guild, g), "audit": self._audit(g), "summary": self._summary(g)})
 
     async def _admin(self, request):
         guild, g, err = await self._admin_guard(request)
         if err:
             return err
-        schema = [{k: v for k, v in spec.items()} for spec in SETTINGS_SCHEMA]
+        schema = [dict(spec) for spec in self._schema()]
+        tags = [{"id": str(t.id), "name": t.name, "forum": f.name} for f in guild.forums for t in f.available_tags]
         channels = [
             {"id": str(c.id), "name": c.name, "type": channel_kind(c), "category": c.category.name if getattr(c, "category", None) else None}
             for c in sorted(guild.channels, key=lambda c: (getattr(c, "position", 0), c.id))
@@ -667,7 +729,8 @@ class DashboardAPI:
         return web.json_response({
             "guild": {"id": str(guild.id), "name": guild.name, "iconUrl": str(guild.icon.url) if guild.icon else None},
             "schema": schema,
-            "values": self._values(g),
+            "values": self._values(guild, g),
+            "tags": tags,
             "channels": channels,
             "roles": roles,
             "audit": self._audit(g),
@@ -689,10 +752,12 @@ class DashboardAPI:
         except (ValueError, KeyError, TypeError):
             return web.json_response({"error": "bad request"}, status=400)
 
-        settings = g.setdefault("settings", {})
+        own = g.setdefault("settings", {})
+        settings = self._settings(guild, g)
+        allowed_keys = {s["key"] for s in self._schema()}
         errors, conflicts, staged = {}, {}, {}
         for key, change in changes.items():
-            spec = SPECS.get(key)
+            spec = SPECS.get(key) if key in allowed_keys else None
             if spec is None or not isinstance(change, dict):
                 errors[key] = "Unknown setting."
                 continue
@@ -719,7 +784,7 @@ class DashboardAPI:
                 errors[bad] = "Minimum XP can't be higher than maximum XP."
 
         if conflicts:
-            return web.json_response({"error": "conflict", "conflicts": conflicts, "values": self._values(g)}, status=409)
+            return web.json_response({"error": "conflict", "conflicts": conflicts, "values": self._values(guild, g)}, status=409)
         if errors:
             return web.json_response({"error": "invalid", "errors": errors}, status=422)
 
@@ -731,10 +796,12 @@ class DashboardAPI:
             old = self._current(spec, settings)
             if norm(spec, old) == norm(spec, new):
                 continue
-            if new is None or (spec["kind"] == "channels" and not new and key not in settings):
-                settings.pop(key, None)  # "none" is stored as a missing key, like the bot's own commands do
+            if key.startswith("lfg_"):
+                self._pings().dashboard_apply(guild.id, key, new)
+            elif new is None or (spec["kind"] == "channels" and not new and key not in own):
+                own.pop(key, None)  # "none" is stored as a missing key, like the bot's own commands do
             else:
-                settings[key] = new
+                own[key] = new
             applied.append(key)
             g.setdefault("dashboard_audit", []).append({
                 "ts": int(time.time()), "uid": uid, "name": actor_name, "key": key, "label": spec["label"],
@@ -747,7 +814,7 @@ class DashboardAPI:
                 result = self.on_change(guild.id, applied)
                 if inspect.isawaitable(result):
                     await result
-        return web.json_response({"applied": applied, "values": self._values(g), "audit": self._audit(g), "summary": self._summary(g)})
+        return web.json_response({"applied": applied, "values": self._values(guild, g), "audit": self._audit(g), "summary": self._summary(g)})
 
     def _save(self):
         if callable(self.save_data):

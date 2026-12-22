@@ -86,6 +86,21 @@ export const features = [
     ],
   },
   {
+    title: "📣 LFG (Looking For Game)",
+    blurb: "Run these inside a forum post to ping a role in the server's ping channel, showing the thread with its Communication and Mod tags. You need one of the required roles. By default each command has a 1-hour cooldown and the ping is deleted after 6 hours. These can also be set up from the Admin dashboard.",
+    items: [
+      { name: "/clientmod", text: "Ping for a client mod lobby.", new: true },
+      { name: "/modded", text: "Ping for a modded lobby.", new: true },
+      { name: "/vanilla", text: "Ping for a vanilla lobby.", new: true },
+      { name: "/advertise", text: "Advertise your thread.", new: true },
+      { name: "/pingsetup channel", text: "Choose where pings are sent.", admin: true, new: true },
+      { name: "/pingsetup role", text: "Add or remove the roles to ping and the roles required to use each command.", admin: true, new: true },
+      { name: "/pingsetup tag", text: "Mark forum tags as Communication or Mod tags.", admin: true, new: true },
+      { name: "/pingsetup timing", text: "Set the cooldown and how long before a ping is deleted.", admin: true, new: true },
+      { name: "/pingsetup view", text: "Check the current ping settings and see anything that's missing.", admin: true, new: true },
+    ],
+  },
+  {
     title: "<:tickets:1575455352558981150> Tickets",
     blurb: "Need help from staff? Send the bot a DM and pick a category from the dropdown. A private thread opens in the server's ticket forum, staff reply there, and their messages are sent back to you in your DMs. Servers start with tickets locked, so an admin has to set them up and unlock them first.",
     items: [

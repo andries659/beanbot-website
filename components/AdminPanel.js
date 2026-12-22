@@ -100,7 +100,37 @@ function RoleControl({ value, onChange, roles, id }) {
   );
 }
 
+// Several roles or forum tags, shown as removable chips.
+function ListControl({ spec, value, onChange, options, id }) {
+  const noun = spec.kind === "roles" ? "role" : "tag";
+  const name = (o) => (spec.kind === "roles" ? `@${o.name}` : `${o.name} (#${o.forum})`);
+  const chosen = (value ?? []).map(String);
+  const free = options.filter((o) => !chosen.includes(o.id));
+  return (
+    <div className="panel-multi">
+      <ul className="panel-chips">
+        {chosen.length === 0 && <li className="panel-none">None selected</li>}
+        {chosen.map((cid) => {
+          const o = options.find((x) => x.id === cid);
+          const text = o ? name(o) : `Unknown ${noun} (${cid.slice(-4)})`;
+          return (
+            <li key={cid} className={o ? undefined : "missing"}>
+              <span>{text}</span>
+              <button type="button" aria-label={`Remove ${text}`} onClick={() => onChange(chosen.filter((x) => x !== cid))}>×</button>
+            </li>
+          );
+        })}
+      </ul>
+      <select id={id} value="" onChange={(e) => e.target.value && onChange([...chosen, e.target.value])} disabled={free.length === 0} aria-label={`Add to ${spec.label}`}>
+        <option value="">{free.length ? `+ Add a ${noun}…` : `No more ${noun}s to add`}</option>
+        {free.map((o) => <option key={o.id} value={o.id}>{name(o)}</option>)}
+      </select>
+    </div>
+  );
+}
+
 function Control({ spec, ctx, ...p }) {
+  if (spec.kind === "roles" || spec.kind === "tags") return <ListControl spec={spec} options={ctx[spec.kind] ?? []} {...p} />;
   if (spec.kind === "channel") return <ChannelControl spec={spec} channels={ctx.channels} {...p} />;
   if (spec.kind === "channels") return <ChannelsControl spec={spec} channels={ctx.channels} {...p} />;
   if (spec.kind === "role") return <RoleControl roles={ctx.roles} {...p} />;
@@ -137,8 +167,8 @@ function SettingRow({ spec, ctx, serverEntry, draft, conflict, error, onChange, 
 
 // ---------- the page ----------
 export default function AdminPanel({ guildId, initial }) {
-  const { schema, channels, roles, shop, history } = initial;
-  const ctx = { channels, roles };
+  const { schema, channels, roles, tags = [], shop, history } = initial;
+  const ctx = { channels, roles, tags };
   const specs = Object.fromEntries(schema.map((s) => [s.key, s]));
   const groups = [...new Set(schema.map((s) => s.group))];
 

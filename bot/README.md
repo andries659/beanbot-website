@@ -39,6 +39,11 @@ At the top of `dashboard_api.py` there are four things to adjust if they differ 
 
 Seasons are read from each server's `season.id` (like `2026-12`) and end at the start of the next month, UTC.
 
+## Role ping commands
+Put `lfg_pings.py` in your cogs folder and load it like your other cogs, then update `dashboard_api.py` and restart. The
+**Role pings** settings appear on the Admin page only while the cog is loaded. They are saved in `data/lfg_pings.json`,
+the same file `/pingsetup` uses.
+
 ## Admin dashboard (editing settings from the website)
 
 Server owners and members with the **Administrator** permission get an **Admin** tab on the website. It shows the server's settings and lets them edit them; edits are saved straight into your bot's data.
