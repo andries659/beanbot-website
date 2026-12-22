@@ -1,6 +1,6 @@
 "use client";
 import {
-  CoffeeBean, Detective, GameController, LinkSimple, Lock, MagnifyingGlass, Rocket, ShoppingCart, Star, Ticket, Trophy, Wrench,
+  CoffeeBean, Detective, GameController, LinkSimple, Lock, MagnifyingGlass, Megaphone, Rocket, ShoppingCart, Star, Ticket, Trophy, Wrench,
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -14,7 +14,7 @@ const PLACEHOLDERS = [
 ];
 
 // Topic emoji in content/faq.js -> Phosphor icon. An emoji not listed here shows as it is.
-const ICONS = { "🚀": Rocket, "🫘": CoffeeBean, "🛒": ShoppingCart, "🥷": Detective, "🏆": Trophy, "⭐": Star, "🎫": Ticket, "🛠️": Wrench, "🎮": GameController, "🔒": Lock };
+const ICONS = { "🚀": Rocket, "🫘": CoffeeBean, "🛒": ShoppingCart, "🥷": Detective, "🏆": Trophy, "⭐": Star, "🎫": Ticket, "🛠️": Wrench, "🎮": GameController, "🔒": Lock, "📣": Megaphone };
 const icon = (e) => {
   const Svg = ICONS[e];
   return Svg ? <Svg weight="fill" size="1.1em" /> : e;

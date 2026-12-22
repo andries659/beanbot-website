@@ -1,11 +1,21 @@
 "use client";
-import { Shield } from "@phosphor-icons/react";
+import { Megaphone, Shield } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import Emoji from "./Emoji";
 import NewBadge from "./NewBadge";
 
 const strip = (s) => s.replace(/<a?:\w+:\d+>/g, "").trim();
 const slug = (s) => strip(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// A group title starting with 📣 gets the Phosphor megaphone instead of the emoji.
+function Title({ text }) {
+  if (!text.startsWith("📣")) return <Emoji text={text} />;
+  return (
+    <>
+      <Megaphone weight="fill" aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> <Emoji text={text.replace("📣", "").trim()} />
+    </>
+  );
+}
 
 export default function FeatureBrowser({ groups: data }) {
   const [query, setQuery] = useState("");
@@ -67,7 +77,7 @@ export default function FeatureBrowser({ groups: data }) {
           {groups.map((g) => (
             <li key={g.title}>
               <a className="ft-chip" href={`#${slug(g.title)}`}>
-                <Emoji text={g.title} />
+                <Title text={g.title} />
               </a>
             </li>
           ))}
@@ -77,7 +87,7 @@ export default function FeatureBrowser({ groups: data }) {
       {groups.map((g) => (
         <section key={g.title} id={slug(g.title)} className="ft-group">
           <h2>
-            <Emoji text={g.title} />
+            <Title text={g.title} />
             {g.new && <NewBadge />}
           </h2>
           <p className="ft-blurb"><Emoji text={g.blurb} /></p>
