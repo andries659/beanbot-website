@@ -13,7 +13,7 @@ export const faqGroups = [
     items: [
       {
         q: "What is BeanBot?",
-        a: "BeanBot is a Discord bot built around beans. It randomly spawns a bean on messages and you race to catch it. You can spend beans in the shop, steal from friends and climb a monthly season leaderboard.\n\nIt also has XP levels with rank cards, lobby monitoring for forum channels, a ticket system and a few minigames.",
+        a: "BeanBot is a Discord bot built around beans. It randomly spawns a bean on messages and you race to catch it. You can spend beans in the shop, steal from friends and climb a monthly season leaderboard.\n\nIt also has XP levels with rank cards, lobby monitoring for forum channels, a ticket system, role pings for lobbies and a few minigames.",
       },
       {
         q: "How do I add BeanBot to my server?",
@@ -243,6 +243,29 @@ export const faqGroups = [
     ],
   },
   {
+    id: "pings",
+    emoji: "📣",
+    title: "Role pings",
+    items: [
+      {
+        q: "What are the role ping commands?",
+        a: "`/clientmod`, `/modded`, `/vanilla` and `/advertise` ping roles in the server's ping channel. The ping comes with an embed showing the thread you ran it in, its Communication Tag and its Mod Tag.",
+      },
+      {
+        q: "Why can't I use a ping command?",
+        a: "Check that:\n- you're running it inside a forum post\n- you have one of the roles required for that command\n- the post has both a Communication tag and a Mod tag\n- you're not on cooldown\n- an admin has set the ping channel, ping roles and required roles",
+      },
+      {
+        q: "How often can I ping, and how long does the ping stay?",
+        a: "By default each command has a 1-hour cooldown per member and the ping is deleted after 6 hours. Each server can change both.",
+      },
+      {
+        q: "How do admins set up role pings?",
+        a: "- `/pingsetup channel` sets where pings go\n- `/pingsetup role` adds the roles to ping and the roles required to use each command\n- `/pingsetup tag` marks forum tags as Communication or Mod tags\n- `/pingsetup timing` changes the cooldown and delete time\n- `/pingsetup view` shows the settings and anything missing\n\nYou need the Manage Server permission. Owners and Administrators can also use the Admin tab on the [dashboard](/dashboard). Ping roles must be mentionable, or the bot needs permission to mention all roles.",
+      },
+    ],
+  },
+  {
     id: "fun",
     emoji: "🎮",
     title: "Minigames and fun",
@@ -280,7 +303,7 @@ export const faqGroups = [
       },
       {
         q: "Can admins change settings on the website?",
-        a: "Yes. Server owners and members with the Administrator permission see an Admin tab on their server's dashboard. They can change things like bean chance, XP and channels, and the bot uses the new values straight away. Everyone else never sees the tab, and the bot double-checks permissions on every change.",
+        a: "Yes. Server owners and members with the Administrator permission see an Admin tab on their server's dashboard. They can change things like bean chance, XP, channels and role pings, and the bot uses the new values straight away. Everyone else never sees the tab, and the bot double-checks permissions on every change.",
       },
       {
         q: "What does logging in with Discord share?",

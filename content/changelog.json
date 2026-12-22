@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "Role Pings",
+    "changes": [
+      { "tag": "Added", "text": "New /clientmod, /modded, /vanilla and /advertise commands. Run one in a forum post to ping the server's lobby role, with the thread and its Communication and Mod tags." },
+      { "tag": "Added", "text": "Each command needs a required role, has a 1-hour cooldown and deletes its ping after 6 hours by default." },
+      { "tag": "Added", "text": "Admins can set up the ping channel, roles, tags and timing with /pingsetup, and check it all with /pingsetup view." }
+    ]
+  },
+  {
     "date": "2026-12-12",
     "title": "Per Server Settings",
     "changes": [

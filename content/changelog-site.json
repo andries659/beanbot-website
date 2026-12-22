@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "Role ping settings",
+    "changes": [
+      { "tag": "Added", "text": "The Admin tab now has settings for role pings: ping channel, Communication and Mod tags, and roles, cooldown and delete time for each command." },
+      { "tag": "Added", "text": "The Features and FAQ pages now cover the role ping commands." }
+    ]
+  },
+  {
     "date": "2026-12-13",
     "title": "Tickets on the dashboard & Server Listings",
     "changes": [
